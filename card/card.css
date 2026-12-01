@@ -103,7 +103,7 @@
 }
 
 .card-share img {
-  width: clamp(5.5rem, 10vw, 7rem);
+  width: 113px;
   height: auto;
   border: 1px solid #e1e4db;
   flex: 0 0 auto;
