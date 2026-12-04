@@ -26,16 +26,35 @@ button, input { font: inherit; }
 .masthead a:hover { text-decoration: underline; }
 .masthead nav { display: flex; gap: clamp(.85rem, 3vw, 2.5rem); font-size: .87rem; color: #ded2e8; }
 .byline { font-weight: 700; }
-.hero { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: center; gap: 2rem; padding-block: clamp(3rem, 8vw, 7rem); }
-.hero-art { width: 100%; height: auto; border: 1px solid #44364b; border-radius: .45rem; }
+.hero { padding-block: clamp(1.25rem, 4vw, 3rem); }
+.hero-banner {
+  display: grid;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #44364b;
+  border-radius: .45rem;
+}
+.hero-art, .hero-banner::after, .hero-banner h1 { grid-area: 1 / 1; }
+.hero-art { display: block; width: 100%; height: auto; }
+.hero-banner::after {
+  content: "";
+  background: radial-gradient(ellipse at center, rgb(13 10 18 / 76%) 15%, rgb(13 10 18 / 59%) 43%, transparent 75%);
+}
+.hero-banner h1 {
+  z-index: 1;
+  align-self: center;
+  padding: .75rem;
+  text-align: center;
+  text-shadow: 0 1px 3px #100b15, 0 2px 20px #100b15;
+}
+.hero-copy { max-width: 64ch; margin-inline: auto; text-align: center; }
 .eyebrow { color: var(--accent); font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; margin: 0 0 1.15rem; }
-.hero .eyebrow { color: var(--coral); }
 h1, h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.055em; margin: 0; }
-h1 { font-size: clamp(2.65rem, 5.1vw, 4.5rem); line-height: .98; }
-h1 small { display: block; margin-top: 1rem; font: 600 clamp(.95rem, 1.45vw, 1.12rem)/1.4 "Segoe UI", system-ui, sans-serif; letter-spacing: normal; }
-h1 span { color: var(--coral); }
-.lede { max-width: 37ch; color: #e1d6e7; font-size: clamp(1.06rem, 1.8vw, 1.34rem); margin: 1.75rem 0; }
-.finding { max-width: 54ch; margin: 0 0 .85rem; color: #e1d6e7; }
+h1 { font-size: clamp(1.75rem, 6vw, 5rem); line-height: 1; }
+h1 small { display: block; max-width: 36ch; margin: clamp(.45rem, 1.5vw, 1rem) auto 0; font: 600 clamp(.85rem, 2vw, 1.35rem)/1.3 "Segoe UI", system-ui, sans-serif; letter-spacing: normal; }
+h1 span { display: block; color: var(--coral); }
+.lede { color: #e1d6e7; font-size: clamp(1.06rem, 1.8vw, 1.34rem); margin: 1.5rem 0 .55rem; }
+.finding { margin: 0 0 .85rem; color: #e1d6e7; }
 .finding strong { color: var(--coral); }
 .finding + .pill { margin-top: .4rem; }
 .pill { display: inline-flex; align-items: center; gap: .9rem; background: var(--coral); color: var(--dark); font-weight: 750; padding: .65rem 1.2rem; border-radius: 99rem; text-decoration: none; }
@@ -98,16 +117,13 @@ canvas { display: block; width: 100%; height: 225px; margin-block: .55rem; }
 @keyframes rise { from { opacity: .25; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (max-width: 850px) {
   .wrap { width: calc(100% - 56px); }
-  .hero, .story, .section { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  h1 { font-size: clamp(2.65rem, 8vw, 4.8rem); }
-  .hero-art { max-width: 640px; }
+  .story, .section { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .section-copy { max-width: 680px; }
 }
 @media (max-width: 480px) {
   .wrap { width: calc(100% - 36px); }
   .masthead, .footer { align-items: flex-start; flex-direction: column; gap: .55rem; }
   .masthead nav { flex-wrap: wrap; }
-  .hero { padding-block: 2.6rem; }
   canvas { height: 200px; }
 }
 @media (prefers-reduced-motion: reduce) {
