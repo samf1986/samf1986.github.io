@@ -27,7 +27,7 @@ button, input { font: inherit; }
 .masthead nav { display: flex; gap: clamp(.85rem, 3vw, 2.5rem); font-size: .87rem; color: #ded2e8; }
 .byline { font-weight: 700; }
 .hero { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: center; gap: 2rem; padding-block: clamp(3rem, 8vw, 7rem); }
-.hero-art { width: 100%; height: auto; aspect-ratio: 1.47; object-fit: cover; border: 1px solid #44364b; border-radius: .45rem; }
+.hero-art { width: 100%; height: auto; border: 1px solid #44364b; border-radius: .45rem; }
 .eyebrow { color: var(--accent); font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; margin: 0 0 1.15rem; }
 .hero .eyebrow { color: var(--coral); }
 h1, h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.055em; margin: 0; }
