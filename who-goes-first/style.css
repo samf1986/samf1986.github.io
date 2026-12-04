@@ -40,6 +40,8 @@ h1 span { color: var(--coral); }
 .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .43fr); align-items: start; gap: clamp(2rem, 7vw, 6rem); padding-block: clamp(3rem, 7vw, 6rem); border-bottom: 1px solid var(--line); }
 .story-copy > p { max-width: 66ch; color: #4c4355; margin: 1.15rem 0; }
 .story-copy > p:first-of-type { font-size: clamp(1.06rem, 1.5vw, 1.22rem); }
+.story-copy > h2 { max-width: 19ch; font-size: clamp(2.55rem, 4.55vw, 4.55rem); overflow-wrap: break-word; }
+.story-copy > h3 { margin: 2rem 0 .5rem; font-size: clamp(1.25rem, 2vw, 1.55rem); }
 .story-copy > .story-takeaway { border-left: 3px solid var(--accent); padding-left: 1rem; color: var(--ink); font-weight: 700; margin-top: 1.5rem; }
 .story-link { font-weight: 700; color: var(--accent); }
 .evidence { background: #fbede4; border-top: 3px solid var(--accent); padding: clamp(1rem, 2.4vw, 1.6rem); }

@@ -8,7 +8,7 @@
   <meta name="description" content="An interactive explainer on how AI-accelerated vulnerability discovery changes who can launch new software.">
   <link rel="canonical" href="https://samf1986.github.io/who-goes-first/">
   <meta property="og:title" content="Who Goes First?">
-  <meta property="og:description" content="What happens to new software when AI makes vulnerabilities easier to find?">
+  <meta property="og:description" content="AI makes software dramatically cheaper to build. Can we secure it fast enough to use it?">
   <meta property="og:image" content="https://samf1986.github.io/who-goes-first/stack.webp">
   <meta property="og:url" content="https://samf1986.github.io/who-goes-first/">
   <link rel="icon" href="../academic-assets/favicon.png">
@@ -29,7 +29,7 @@
         <div class="hero-copy">
           <p class="eyebrow">Research explainer</p>
           <h1 id="title">Who goes<br>first<span>?</span></h1>
-          <p class="lede">AI makes it easier to build new software and faster to find its flaws. For a promising new tool, the hardest step may be persuading someone to use it first.</p>
+          <p class="lede">AI is driving down the cost of building software and speeding up the search for security flaws. Can we secure new software fast enough to use it?</p>
           <a class="pill" href="#story">Read the story <span aria-hidden="true">↓</span></a>
         </div>
         <img class="hero-art" src="stack.webp" alt="Illustration of stacked circuit plates, with bright fault points on the newest layer" fetchpriority="high" width="1200" height="960">
@@ -37,15 +37,18 @@
       <div class="body">
         <section id="story" class="wrap story" aria-labelledby="story-title">
           <div class="story-copy">
-            <h2 id="story-title">It’s easier to build. Is it easier to adopt?</h2>
-            <p>Imagine a small logistics firm that wants to bring its inventory and shipping records together. A developer can use an AI coding assistant to assemble a prototype from reusable pieces of code. One new library handles a file format that has always required manual work. The prototype saves time, but putting it into daily use means trusting that library with real orders.</p>
-            <p>AI changes the calculation on both sides. It helps developers build the tool and helps security teams check it. It also gives attackers a faster way to look for weaknesses. The firm can wait for others to try the new library and for their experience to lead to fixes. If every firm waits, though, there’s no experience to learn from.</p>
-            <p>A library that’s already widely used starts from a different place. Earlier users have helped uncover problems, and a maintainer may already have a way to get fixes out. For the new library, the first user has to decide whether the immediate benefit is worth taking on the early risk. The working paper asks how faster discovery changes that decision, even when attackers and defenders have equally capable tools.</p>
+            <h2 id="story-title">Software is getting cheaper to build. Its flaws are getting easier to find.</h2>
+            <p>In 2026, AI sharply increased the speed and scale at which researchers could find security flaws, including some that had gone unnoticed for decades. One sign of the shift was a nearly sevenfold rise in public disclosures across four major software ecosystems. For maintainers, finding flaws is only the beginning. Someone still has to verify each report, write a fix and get it to users. <a href="https://www.ibm.com/think/x-force/ai-vulnerability-discovery">IBM X-Force</a> · <a href="https://cert.europa.eu/blog/ai-vulnerability-discovery-defenders-must-adapt">CERT-EU</a></p>
+            <p>That raises a question about the future of the open internet. Can organizations still secure the software they run if attackers find weaknesses faster than maintainers can fix them? At the extreme, the fear is that smaller teams could no longer safely run public services or build on code shared by strangers, leaving more of the internet in the hands of a few organizations that can afford to defend it.</p>
+            <p>At the same time, applications that once took weeks of paid developer time can now be almost free to prototype. AI writes much of the code, and a vast collection of publicly available libraries already handles jobs like reading files, authenticating users and connecting to databases. That makes it economical to build useful tools for problems too small or specialized to justify a development team. Once those tools handle real orders, money or data, attackers may have much more to gain than it cost to build them. The same advances that help defenders inspect code help attackers search it for weaknesses.</p>
+            <h3>What this means for the first user</h3>
+            <p>Consider a small logistics firm that can use a new library to automate hours of manual work. It can build a prototype cheaply, but putting it into daily use means trusting the library with real orders. The firm could wait for others to try it and for their experience to lead to fixes. If everyone waits, nobody creates the experience everyone else is waiting for.</p>
+            <p>A widely used library starts from a different place. Earlier users have already helped uncover problems, and maintainers may have a way to get fixes out quickly. The paper asks which kinds of new software can earn that track record when discovery speeds up, even when attackers and defenders have equally capable tools.</p>
             <p class="story-takeaway">The economic cost can show up in the tools people never try, even as they have more software to choose from.</p>
             <a class="story-link" href="#wave">See how the timing changes <span aria-hidden="true">↓</span></a>
           </div>
           <aside class="evidence" aria-labelledby="evidence-title">
-            <h3 id="evidence-title">Why the timing matters now</h3>
+            <h3 id="evidence-title">The disclosure surge</h3>
             <p class="evidence-number">~1,500 <span aria-hidden="true">→</span><span class="visually-hidden"> to </span>10,000+</p>
             <p>Publicly disclosed vulnerabilities in software from Microsoft, Oracle, Google Chrome and Apache, comparing January–September 2025 with the same months in 2026.</p>
             <p class="note">These figures count public disclosures. They leave open how much of the increase came from AI and how many flaws were used in attacks. <a href="https://www.ibm.com/think/x-force/ai-vulnerability-discovery">IBM X-Force analysis</a></p>
