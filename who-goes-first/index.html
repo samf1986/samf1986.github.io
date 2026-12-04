@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17131f">
-  <title>Who Goes First? | Sam Flanders</title>
+  <title>Apocalypse Averted, Paradise Deferred: Software Adoption When AI Accelerates Vulnerability Discovery | Sam Flanders</title>
   <meta name="description" content="An interactive explainer on how AI-accelerated vulnerability discovery changes who can launch new software.">
   <link rel="canonical" href="https://samf1986.github.io/who-goes-first/">
-  <meta property="og:title" content="Who Goes First?">
+  <meta property="og:title" content="Apocalypse Averted, Paradise Deferred: Software Adoption When AI Accelerates Vulnerability Discovery">
   <meta property="og:description" content="AI makes software dramatically cheaper to build. Can we secure it fast enough to use it?">
   <meta property="og:image" content="https://samf1986.github.io/who-goes-first/stack.webp">
   <meta property="og:url" content="https://samf1986.github.io/who-goes-first/">
@@ -28,10 +28,10 @@
       <section class="wrap hero" aria-labelledby="title">
         <div class="hero-copy">
           <p class="eyebrow">Research explainer</p>
-          <h1 id="title">Who goes<br>first<span>?</span></h1>
-          <p class="lede">AI and open-source libraries can make a new tool almost free to build. AI also gives attackers a much faster way to find its flaws. How much of that new software will we get to use?</p>
-          <p class="finding">The paper predicts that even a leap far beyond human discovery speeds produces a <strong>self-limiting wave of incidents</strong> on software already in use, provided repairs keep pace.</p>
-          <p class="finding">For new software, the shorter time before an attack can make adoption harder. Widely useful libraries can attract large firms willing to pay for audits. Specialized tools may never find a first user, leaving much of the potential value of cheap software unrealized.</p>
+          <h1 id="title">Apocalypse Averted, <span>Paradise Deferred:</span> <small>Software Adoption When AI Accelerates Vulnerability Discovery</small></h1>
+          <p class="lede">What happens when almost anyone can build software, and attackers can find its flaws at machine speed? One prospect is an abundance of tools for every need. The other is an open internet too dangerous to sustain.</p>
+          <p class="finding">The paper predicts a kind of <strong>purgatory</strong>. On software already in use, even a leap far beyond human discovery speeds can produce a wave of incidents that subsides, provided repairs keep pace.</p>
+          <p class="finding">For a new library, the danger arrives before it has earned anyone’s trust. A major user may pay to audit a tool it needs. A specialized library can be almost free to build and still sit unused. As AI makes development cheaper, faster attacks can push teams toward familiar code.</p>
           <a class="pill" href="#story">Read the story <span aria-hidden="true">↓</span></a>
         </div>
         <img class="hero-art" src="stack.webp" alt="Illustration of stacked circuit plates, with bright fault points on the newest layer" fetchpriority="high" width="1200" height="960">
@@ -42,7 +42,7 @@
             <h2 id="story-title">Software is getting cheaper to build. Its flaws are getting easier to find.</h2>
             <p>In 2026, AI sharply increased the speed and scale at which researchers could find security flaws, including some that had gone unnoticed for decades. One sign of the shift was a nearly sevenfold rise in public disclosures across four major software ecosystems. For maintainers, finding flaws is only the beginning. Someone still has to verify each report, write a fix and get it to users. <a href="https://www.ibm.com/think/x-force/ai-vulnerability-discovery">IBM X-Force</a> · <a href="https://cert.europa.eu/blog/ai-vulnerability-discovery-defenders-must-adapt">CERT-EU</a></p>
             <p>That raises a question about the future of the open internet. Can organizations still secure the software they run if attackers find weaknesses faster than maintainers can fix them? At the extreme, the fear is that smaller teams could no longer safely run public services or build on code shared by strangers, leaving more of the internet in the hands of a few organizations that can afford to defend it.</p>
-            <p>At the same time, applications that once took weeks of paid developer time can now be almost free to prototype. AI writes much of the code, and a vast collection of publicly available libraries already handles jobs like reading files, authenticating users and connecting to databases. That makes it economical to build useful tools for problems too small or specialized to justify a development team. Once those tools handle real orders, money or data, attackers may have much more to gain than it cost to build them. The same advances that help defenders inspect code help attackers search it for weaknesses.</p>
+            <p>At the same time, a developer can assemble a working application in hours by drawing on libraries shared through places like GitHub. Those libraries already handle jobs like reading files, authenticating users and connecting to databases. AI can write the code that joins the pieces and help developers contribute new libraries of their own. For some tasks, a prototype that once took weeks of paid work now costs almost nothing. Once it handles real orders, money or data, attackers may have much more to gain than it cost to build.</p>
             <h3>What this means for the first user</h3>
             <p>Consider a small logistics firm that can use a new library to automate hours of manual work. It can build a prototype cheaply, but putting it into daily use means trusting the library with real orders. The firm could wait for others to try it and for their experience to lead to fixes. If everyone waits, nobody creates the experience everyone else is waiting for.</p>
             <p>A widely used library starts from a different place. Earlier users have already helped uncover problems, and maintainers may have a way to get fixes out quickly. The paper asks which kinds of new software can earn that track record when discovery speeds up, even when attackers and defenders have equally capable tools.</p>
@@ -60,7 +60,7 @@
           <div class="section-copy reveal">
             <p class="eyebrow">Software already in use</p>
             <h2>More incidents arrive early.</h2>
-            <p>Start with the software the logistics firm already runs. A jump in discovery speed can crowd incidents that might have trickled in over years into a short period. Those early discoveries can also lead to earlier fixes. If maintainers and users keep up, the incident rate falls sooner, and total incidents can grow much less than discovery capability.</p>
+            <p>Start with the software the logistics firm already runs. A jump in discovery speed can crowd incidents that might have trickled in over years into a short period. When maintainers repair the easiest flaws and users install the fixes, the remaining weaknesses take more work to find. The incident rate can fall even while attackers retain their new capabilities.</p>
             <details>
               <summary>What if fixes take time to reach users?</summary>
               <p>A flaw can be known and even patched while users are still exposed. In the model, a fixed delay in getting fixes to users leaves a window during which faster discovery drives losses up in proportion to capability. A limit on how many fixes maintainers can ship can have a similar effect.</p>
@@ -125,7 +125,7 @@
               </details>
               <details>
                 <summary>When does the audit bill stop rising?</summary>
-                <p>In the benchmark with equal tools, diminishing returns to search and negligible extra repair cost, the minimum discovery bill approaches a ceiling. Costly fixes, a slower security team or continued capability growth can raise the cost of keeping software ready for use.</p>
+                <p>Defenders can use the same AI to find flaws more cheaply. Faster attackers also raise the standard a new library has to meet before users will trust it. In the paper’s benchmark, the minimum audit bill rises toward a ceiling even as each unit of testing becomes more productive. Costly repairs or continued growth in attacker capability can make readiness more expensive.</p>
               </details>
             </div>
             <figure class="assurance-art reveal">
@@ -150,7 +150,7 @@
       </div>
     </main>
     <footer class="wrap footer">
-      <div><strong>Who Goes First?</strong><p>Based on the December 2026 working paper <cite>Who Goes First? Software Adoption When AI Accelerates Vulnerability Discovery</cite>. Concept illustrations generated with AI.</p></div>
+      <div><p>Based on the December 2026 working paper <cite>Apocalypse Averted, Paradise Deferred: Software Adoption When AI Accelerates Vulnerability Discovery</cite> (revision 31). Concept illustrations generated with AI.</p></div>
       <a href="../#research">Back to research ↗</a>
     </footer>
   </div>

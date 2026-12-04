@@ -31,7 +31,8 @@ button, input { font: inherit; }
 .eyebrow { color: var(--accent); font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; margin: 0 0 1.15rem; }
 .hero .eyebrow { color: var(--coral); }
 h1, h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.055em; margin: 0; }
-h1 { font-size: clamp(3.8rem, 8vw, 7.1rem); line-height: .95; }
+h1 { font-size: clamp(2.65rem, 5.1vw, 4.5rem); line-height: .98; }
+h1 small { display: block; margin-top: 1rem; font: 600 clamp(.95rem, 1.45vw, 1.12rem)/1.4 "Segoe UI", system-ui, sans-serif; letter-spacing: normal; }
 h1 span { color: var(--coral); }
 .lede { max-width: 37ch; color: #e1d6e7; font-size: clamp(1.06rem, 1.8vw, 1.34rem); margin: 1.75rem 0; }
 .finding { max-width: 54ch; margin: 0 0 .85rem; color: #e1d6e7; }
@@ -98,7 +99,7 @@ canvas { display: block; width: 100%; height: 225px; margin-block: .55rem; }
 @media (max-width: 850px) {
   .wrap { width: calc(100% - 56px); }
   .hero, .story, .section { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  h1 { font-size: clamp(3.8rem, 12vw, 6.5rem); }
+  h1 { font-size: clamp(2.65rem, 8vw, 4.8rem); }
   .hero-art { max-width: 640px; }
   .section-copy { max-width: 680px; }
 }
