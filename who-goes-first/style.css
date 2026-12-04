@@ -36,10 +36,18 @@ h1 span { color: var(--coral); }
 .lede { max-width: 37ch; color: #e1d6e7; font-size: clamp(1.06rem, 1.8vw, 1.34rem); margin: 1.75rem 0; }
 .pill { display: inline-flex; align-items: center; gap: .9rem; background: var(--coral); color: var(--dark); font-weight: 750; padding: .65rem 1.2rem; border-radius: 99rem; text-decoration: none; }
 .pill:hover { background: #ffd0b9; }
-.thesis { background: #f9b09b; color: var(--ink); }
-.thesis p { display: flex; gap: 1.4rem; padding-block: 1.22rem; margin-block: 0; }
-.thesis strong { flex-shrink: 0; }
 .body { background: var(--paper); color: var(--ink); }
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .43fr); align-items: start; gap: clamp(2rem, 7vw, 6rem); padding-block: clamp(3rem, 7vw, 6rem); border-bottom: 1px solid var(--line); }
+.story-copy > p { max-width: 66ch; color: #4c4355; margin: 1.15rem 0; }
+.story-copy > p:first-of-type { font-size: clamp(1.06rem, 1.5vw, 1.22rem); }
+.story-copy > .story-takeaway { border-left: 3px solid var(--accent); padding-left: 1rem; color: var(--ink); font-weight: 700; margin-top: 1.5rem; }
+.story-link { font-weight: 700; color: var(--accent); }
+.evidence { background: #fbede4; border-top: 3px solid var(--accent); padding: clamp(1rem, 2.4vw, 1.6rem); }
+.evidence h3 { margin: 0; font-size: 1rem; }
+.evidence p { margin: .7rem 0; }
+.evidence .evidence-number { font-family: Georgia, serif; letter-spacing: -.045em; font-size: clamp(1.6rem, 2.7vw, 2.55rem); line-height: 1.1; color: var(--accent); }
+.evidence p:last-child { margin-bottom: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .section { padding-block: clamp(3.5rem, 8vw, 7rem); display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); gap: clamp(2rem, 7vw, 6rem); align-items: start; }
 .body > .section + .section { border-top: 1px solid var(--line); }
 h2 { font-size: clamp(2.55rem, 5vw, 5rem); line-height: 1.02; }
@@ -84,14 +92,14 @@ canvas { display: block; width: 100%; height: 225px; margin-block: .55rem; }
 @keyframes rise { from { opacity: .25; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (max-width: 850px) {
   .wrap { width: calc(100% - 56px); }
-  .hero, .section { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .hero, .story, .section { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   h1 { font-size: clamp(3.8rem, 12vw, 6.5rem); }
   .hero-art { max-width: 640px; }
   .section-copy { max-width: 680px; }
 }
 @media (max-width: 480px) {
   .wrap { width: calc(100% - 36px); }
-  .masthead, .thesis p, .footer { align-items: flex-start; flex-direction: column; gap: .55rem; }
+  .masthead, .footer { align-items: flex-start; flex-direction: column; gap: .55rem; }
   .masthead nav { flex-wrap: wrap; }
   .hero { padding-block: 2.6rem; }
   canvas { height: 200px; }

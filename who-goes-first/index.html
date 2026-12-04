@@ -29,20 +29,33 @@
         <div class="hero-copy">
           <p class="eyebrow">Research explainer</p>
           <h1 id="title">Who goes<br>first<span>?</span></h1>
-          <p class="lede">AI makes software easier to build and flaws easier to find. What happens when being the first to use something new gets riskier?</p>
-          <a class="pill" href="#wave">Explore the model <span aria-hidden="true">↓</span></a>
+          <p class="lede">AI makes it easier to build new software and faster to find its flaws. For a promising new tool, the hardest step may be persuading someone to use it first.</p>
+          <a class="pill" href="#story">Read the story <span aria-hidden="true">↓</span></a>
         </div>
         <img class="hero-art" src="stack.webp" alt="Illustration of stacked circuit plates, with bright fault points on the newest layer" fetchpriority="high" width="1200" height="960">
       </section>
-      <div class="thesis">
-        <p class="wrap"><strong>The paper’s central idea</strong> Faster discovery can make it harder to launch new software even when defenders have access to equally capable tools.</p>
-      </div>
       <div class="body">
+        <section id="story" class="wrap story" aria-labelledby="story-title">
+          <div class="story-copy">
+            <h2 id="story-title">It’s easier to build. Is it easier to adopt?</h2>
+            <p>Imagine a small logistics firm that wants to bring its inventory and shipping records together. A developer can use an AI coding assistant to assemble a prototype from reusable pieces of code. One new library handles a file format that has always required manual work. The prototype saves time, but putting it into daily use means trusting that library with real orders.</p>
+            <p>AI changes the calculation on both sides. It helps developers build the tool and helps security teams check it. It also gives attackers a faster way to look for weaknesses. The firm can wait for others to try the new library and for their experience to lead to fixes. If every firm waits, though, there’s no experience to learn from.</p>
+            <p>A library that’s already widely used starts from a different place. Earlier users have helped uncover problems, and a maintainer may already have a way to get fixes out. For the new library, the first user has to decide whether the immediate benefit is worth taking on the early risk. The working paper asks how faster discovery changes that decision, even when attackers and defenders have equally capable tools.</p>
+            <p class="story-takeaway">The economic cost can show up in the tools people never try, even as they have more software to choose from.</p>
+            <a class="story-link" href="#wave">See how the timing changes <span aria-hidden="true">↓</span></a>
+          </div>
+          <aside class="evidence" aria-labelledby="evidence-title">
+            <h3 id="evidence-title">Why the timing matters now</h3>
+            <p class="evidence-number">~1,500 <span aria-hidden="true">→</span><span class="visually-hidden"> to </span>10,000+</p>
+            <p>Publicly disclosed vulnerabilities in software from Microsoft, Oracle, Google Chrome and Apache, comparing January–September 2025 with the same months in 2026.</p>
+            <p class="note">These figures count public disclosures. They leave open how much of the increase came from AI and how many flaws were used in attacks. <a href="https://www.ibm.com/think/x-force/ai-vulnerability-discovery">IBM X-Force analysis</a></p>
+          </aside>
+        </section>
         <section id="wave" class="wrap section">
           <div class="section-copy reveal">
             <p class="eyebrow">Software already in use</p>
             <h2>More incidents arrive early.</h2>
-            <p>When AI speeds up the search for flaws, incidents that might have trickled in over years can arrive close together. If maintainers can fix those flaws and users get the fixes quickly, the same wave of discoveries can also help bring risk down faster.</p>
+            <p>Start with the software the logistics firm already runs. A jump in discovery speed can crowd incidents that might have trickled in over years into a short period. Those early discoveries can also lead to earlier fixes. If maintainers and users keep up, the incident rate falls sooner, and total incidents can grow much less than discovery capability.</p>
             <details>
               <summary>What if fixes take time to reach users?</summary>
               <p>A flaw can be known and even patched while users are still exposed. In the model, a fixed delay in getting fixes to users leaves a window during which faster discovery drives losses up in proportion to capability. A limit on how many fixes maintainers can ship can have a similar effect.</p>
@@ -53,7 +66,7 @@
             </details>
           </div>
           <figure class="chart reveal" aria-labelledby="wave-title">
-            <figcaption><h3 id="wave-title">The incident wave</h3><p>Compare risk over time after a one-time increase in discovery capability.</p></figcaption>
+            <figcaption><h3 id="wave-title">The incident wave</h3><p>Turn up discovery speed and watch how steeply the incident rate falls. Then add a delay to see what happens while users wait for fixes.</p></figcaption>
             <div class="controls">
               <label for="wave-speed">Discovery capability <output id="wave-value" for="wave-speed">5×</output></label>
               <input id="wave-speed" type="range" min="1" max="10" value="5" aria-describedby="wave-result">
@@ -69,7 +82,7 @@
           <div class="section-copy reveal">
             <p class="eyebrow">Software trying to launch</p>
             <h2>Who pays for going first?</h2>
-            <p>The first users get the benefits of new software, but they also face flaws that earlier users would have helped uncover. When the initial risk exceeds what even the keenest user gains, nobody volunteers. Waiting helps only if someone else does the work of finding and fixing flaws.</p>
+            <p>Now consider the new library. The firm gets the time savings from day one and takes on the costs of any early incidents. Later users can benefit from the fixes those incidents prompt. In the paper’s baseline, if the initial expected cost is higher than even the most eager user’s immediate benefit, nobody volunteers. That is the <strong>launch cutoff</strong>.</p>
             <details>
               <summary>Would a tiny group of pioneers help?</summary>
               <p>In the baseline, each installation is worth targeting on its own, so shrinking the group leaves risk per user unchanged. If attackers instead need many targets to justify the work, starting small can help. Background scrutiny by maintainers can also turn a stall into a delay.</p>
@@ -80,7 +93,7 @@
             </details>
           </div>
           <figure class="chart reveal" aria-labelledby="launch-title">
-            <figcaption><h3 id="launch-title">The launch decision</h3><p>Change search capability and how much the keenest users stand to gain.</p></figcaption>
+            <figcaption><h3 id="launch-title">The launch decision</h3><p>Raise discovery capability until the first user is better off waiting. How valuable would the tool have to be for someone to try it anyway?</p></figcaption>
             <div class="controls">
               <label for="launch-speed">Discovery capability <output id="launch-value" for="launch-speed">5×</output></label>
               <input id="launch-speed" type="range" min="1" max="10" value="5" aria-describedby="launch-result">
@@ -98,9 +111,9 @@
         <section id="assurance" class="assurance">
           <div class="wrap section">
             <div class="section-copy reveal">
-              <p class="eyebrow">Funded assurance</p>
-              <h2>Someone can pay to make launch possible.</h2>
-              <p>A large downstream user, or a group of users, can fund an audit before public release. It can also run a limited pilot and learn through use. In the paper, cheaper search helps both sides. An audit converts some of that search into fixes before ordinary users are exposed.</p>
+            <p class="eyebrow">Paying for security before launch</p>
+            <h2>Who has enough at stake to fund testing?</h2>
+            <p>A big shipping platform that would use the library across thousands of orders might pay to investigate and fix flaws before public release. It could also run a limited pilot on its own systems and learn from using it. Faster discovery helps the testing team, too. The question is whether any one user, or a group willing to share the cost, stands to gain enough to pay the bill.</p>
               <details>
                 <summary>Why might an affordable audit go unfunded?</summary>
                 <p>A sponsor pays the bill and receives only a share of the benefit. Once a flaw is fixed in shared code, other users gain too. A project can therefore be worth launching for users collectively, while no one beneficiary has enough at stake to fund it.</p>
@@ -119,7 +132,7 @@
         <section class="wrap implications reveal" aria-labelledby="implications">
           <p class="eyebrow">What changes downstream</p>
           <h2 id="implications">More code. Fewer components people trust.</h2>
-          <p>When users put together a software stack, unfamiliar dependencies and the code that connects them can add risk. The model predicts that teams may favor combinations with a shared track record, even as it becomes easier to write bespoke code.</p>
+          <p>The logistics firm might build its app with familiar pieces and keep handling the unusual file format by hand. A large platform might pay to make the new library safe enough to use. Multiply those decisions across many projects and you get the paper’s prediction. Teams can build more applications while relying on a narrower set of well-maintained libraries and familiar combinations. Useful tools with small audiences may have the hardest time finding a first user or a sponsor.</p>
           <details>
             <summary>When does an incumbent gain an advantage?</summary>
             <p>A maintained, widely used library can benefit from repeated repairs. If it learns faster in use than a new rival, the additional risk from switching grows with discovery capability. If both mature at the same speed, the switching disadvantage is bounded. An incumbent that stops receiving fixes loses much of that protection.</p>
