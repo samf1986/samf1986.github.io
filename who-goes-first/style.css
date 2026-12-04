@@ -34,6 +34,9 @@ h1, h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.055em;
 h1 { font-size: clamp(3.8rem, 8vw, 7.1rem); line-height: .95; }
 h1 span { color: var(--coral); }
 .lede { max-width: 37ch; color: #e1d6e7; font-size: clamp(1.06rem, 1.8vw, 1.34rem); margin: 1.75rem 0; }
+.finding { max-width: 54ch; margin: 0 0 .85rem; color: #e1d6e7; }
+.finding strong { color: var(--coral); }
+.finding + .pill { margin-top: .4rem; }
 .pill { display: inline-flex; align-items: center; gap: .9rem; background: var(--coral); color: var(--dark); font-weight: 750; padding: .65rem 1.2rem; border-radius: 99rem; text-decoration: none; }
 .pill:hover { background: #ffd0b9; }
 .body { background: var(--paper); color: var(--ink); }
