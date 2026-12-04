@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17131f">
+  <title>Who Goes First? | Sam Flanders</title>
+  <meta name="description" content="An interactive explainer on how AI-accelerated vulnerability discovery changes who can launch new software.">
+  <link rel="canonical" href="https://samf1986.github.io/who-goes-first/">
+  <meta property="og:title" content="Who Goes First?">
+  <meta property="og:description" content="What happens to new software when AI makes vulnerabilities easier to find?">
+  <meta property="og:image" content="https://samf1986.github.io/who-goes-first/stack.webp">
+  <meta property="og:url" content="https://samf1986.github.io/who-goes-first/">
+  <link rel="icon" href="../academic-assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="charts.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="dark">
+    <header class="wrap masthead">
+      <a class="byline" href="../#research">← Sam Flanders</a>
+      <nav aria-label="On this page">
+        <a href="#wave">The wave</a><a href="#launch">First movers</a><a href="#assurance">Assurance</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="wrap hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">Research explainer</p>
+          <h1 id="title">Who goes<br>first<span>?</span></h1>
+          <p class="lede">AI makes software easier to build and flaws easier to find. What happens when being the first to use something new gets riskier?</p>
+          <a class="pill" href="#wave">Explore the model <span aria-hidden="true">↓</span></a>
+        </div>
+        <img class="hero-art" src="stack.webp" alt="Illustration of stacked circuit plates, with bright fault points on the newest layer" fetchpriority="high" width="1200" height="960">
+      </section>
+      <div class="thesis">
+        <p class="wrap"><strong>The paper’s central idea</strong> Faster discovery can make it harder to launch new software even when defenders have access to equally capable tools.</p>
+      </div>
+      <div class="body">
+        <section id="wave" class="wrap section">
+          <div class="section-copy reveal">
+            <p class="eyebrow">Software already in use</p>
+            <h2>More incidents arrive early.</h2>
+            <p>When AI speeds up the search for flaws, incidents that might have trickled in over years can arrive close together. If maintainers can fix those flaws and users get the fixes quickly, the same wave of discoveries can also help bring risk down faster.</p>
+            <details>
+              <summary>What if fixes take time to reach users?</summary>
+              <p>A flaw can be known and even patched while users are still exposed. In the model, a fixed delay in getting fixes to users leaves a window during which faster discovery drives losses up in proportion to capability. A limit on how many fixes maintainers can ship can have a similar effect.</p>
+            </details>
+            <details>
+              <summary>What if capability keeps rising?</summary>
+              <p>If capability keeps growing exponentially, fresh discoveries can keep pace with the protection from earlier repairs. Under the paper’s exponential risk assumption, incident risk then settles at a positive level. A faster rate of growth means a higher level of risk.</p>
+            </details>
+          </div>
+          <figure class="chart reveal" aria-labelledby="wave-title">
+            <figcaption><h3 id="wave-title">The incident wave</h3><p>Compare risk over time after a one-time increase in discovery capability.</p></figcaption>
+            <div class="controls">
+              <label for="wave-speed">Discovery capability <output id="wave-value" for="wave-speed">5×</output></label>
+              <input id="wave-speed" type="range" min="1" max="10" value="5" aria-describedby="wave-result">
+              <label class="check"><input type="checkbox" id="lag"> Add a patch rollout delay</label>
+            </div>
+            <div class="legend"><span class="muted-key">Original capability</span><span class="accent-key">Selected capability</span></div>
+            <canvas id="wave-chart" role="img" aria-label="Plot of incident risk over time at original and selected capability" aria-describedby="wave-result"></canvas>
+            <p class="readout" id="wave-result" aria-live="polite"></p>
+            <p class="note">Illustrative model curves. Both lines use the same rollout setting.</p>
+          </figure>
+        </section>
+        <section id="launch" class="wrap section">
+          <div class="section-copy reveal">
+            <p class="eyebrow">Software trying to launch</p>
+            <h2>Who pays for going first?</h2>
+            <p>The first users get the benefits of new software, but they also face flaws that earlier users would have helped uncover. When the initial risk exceeds what even the keenest user gains, nobody volunteers. Waiting helps only if someone else does the work of finding and fixing flaws.</p>
+            <details>
+              <summary>Would a tiny group of pioneers help?</summary>
+              <p>In the baseline, each installation is worth targeting on its own, so shrinking the group leaves risk per user unchanged. If attackers instead need many targets to justify the work, starting small can help. Background scrutiny by maintainers can also turn a stall into a delay.</p>
+            </details>
+            <details>
+              <summary>Why might a less popular tool still matter?</summary>
+              <p>A specialized library can be valuable to a small audience without generating enough private benefit for one user to pay for assurance. Some niche tools might have demonstrated wider uses after a trial. If nobody tries them, that evidence can be lost too.</p>
+            </details>
+          </div>
+          <figure class="chart reveal" aria-labelledby="launch-title">
+            <figcaption><h3 id="launch-title">The launch decision</h3><p>Change search capability and how much the keenest users stand to gain.</p></figcaption>
+            <div class="controls">
+              <label for="launch-speed">Discovery capability <output id="launch-value" for="launch-speed">5×</output></label>
+              <input id="launch-speed" type="range" min="1" max="10" value="5" aria-describedby="launch-result">
+              <label for="benefit">Value to the keenest user <output id="benefit-value" for="benefit">4</output></label>
+              <input id="benefit" type="range" min="1" max="10" value="4" aria-describedby="launch-result">
+            </div>
+            <div class="comparison" id="launch-chart" aria-hidden="true">
+              <div class="bar"><span>Launch risk</span><div><i id="hazard-bar"></i></div></div>
+              <div class="bar benefit"><span>Benefit</span><div><i id="benefit-bar"></i></div></div>
+            </div>
+            <p class="readout" id="launch-result" aria-live="polite"></p>
+            <p class="note">Normalized model units. A user who exactly breaks even may still wait.</p>
+          </figure>
+        </section>
+        <section id="assurance" class="assurance">
+          <div class="wrap section">
+            <div class="section-copy reveal">
+              <p class="eyebrow">Funded assurance</p>
+              <h2>Someone can pay to make launch possible.</h2>
+              <p>A large downstream user, or a group of users, can fund an audit before public release. It can also run a limited pilot and learn through use. In the paper, cheaper search helps both sides. An audit converts some of that search into fixes before ordinary users are exposed.</p>
+              <details>
+                <summary>Why might an affordable audit go unfunded?</summary>
+                <p>A sponsor pays the bill and receives only a share of the benefit. Once a flaw is fixed in shared code, other users gain too. A project can therefore be worth launching for users collectively, while no one beneficiary has enough at stake to fund it.</p>
+              </details>
+              <details>
+                <summary>When does the audit bill stop rising?</summary>
+                <p>In the benchmark with equal tools, diminishing returns to search and negligible extra repair cost, the minimum discovery bill approaches a ceiling. Costly fixes, a slower security team or continued capability growth can raise the cost of keeping software ready for use.</p>
+              </details>
+            </div>
+            <figure class="assurance-art reveal">
+              <img src="assurance.webp" alt="A fresh component enters a test rig, then a repaired component is duplicated for wider use" width="1200" height="800" loading="lazy">
+              <figcaption><span>New component</span><span>Funded testing</span><span>Public release</span></figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="wrap implications reveal" aria-labelledby="implications">
+          <p class="eyebrow">What changes downstream</p>
+          <h2 id="implications">More code. Fewer components people trust.</h2>
+          <p>When users put together a software stack, unfamiliar dependencies and the code that connects them can add risk. The model predicts that teams may favor combinations with a shared track record, even as it becomes easier to write bespoke code.</p>
+          <details>
+            <summary>When does an incumbent gain an advantage?</summary>
+            <p>A maintained, widely used library can benefit from repeated repairs. If it learns faster in use than a new rival, the additional risk from switching grows with discovery capability. If both mature at the same speed, the switching disadvantage is bounded. An incumbent that stops receiving fixes loses much of that protection.</p>
+          </details>
+          <details>
+            <summary>What is a prediction and what is observed?</summary>
+            <p>The paper uses published vulnerability lifetimes to inform its orders of magnitude. The charts here illustrate mechanisms from the theory. Predictions about which tools launch, who funds them and whether stacks converge are questions for future measurement.</p>
+          </details>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap footer">
+      <div><strong>Who Goes First?</strong><p>Based on the December 2026 working paper <cite>Who Goes First? Software Adoption When AI Accelerates Vulnerability Discovery</cite>. Concept illustrations generated with AI.</p></div>
+      <a href="../#research">Back to research ↗</a>
+    </footer>
+  </div>
+</body>
+</html>
