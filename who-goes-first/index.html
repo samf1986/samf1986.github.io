@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17131f">
-  <title>Apocalypse Averted, Paradise Deferred: Software Adoption When AI Accelerates Vulnerability Discovery | Sam Flanders</title>
+  <title>AIpocalypse Now? — Software Adoption When AI Accelerates Vulnerability Discovery | Sam Flanders</title>
   <meta name="description" content="An interactive explainer on how AI-accelerated vulnerability discovery changes who can launch new software.">
   <link rel="canonical" href="https://samf1986.github.io/who-goes-first/">
-  <meta property="og:title" content="Apocalypse Averted, Paradise Deferred: Software Adoption When AI Accelerates Vulnerability Discovery">
+  <meta property="og:title" content="AIpocalypse Now? — Software Adoption When AI Accelerates Vulnerability Discovery">
   <meta property="og:description" content="AI makes software dramatically cheaper to build. Can we secure it fast enough to use it?">
-  <meta property="og:image" content="https://samf1986.github.io/who-goes-first/banner.webp?v=2">
+  <meta property="og:image" content="https://samf1986.github.io/who-goes-first/banner.webp?v=3">
   <meta property="og:url" content="https://samf1986.github.io/who-goes-first/">
   <link rel="icon" href="../academic-assets/favicon.png">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="charts.js"></script>
+  <link rel="stylesheet" href="style.css?v=34">
+  <script defer src="charts.js?v=25"></script>
+  <script defer src="welfare.js?v=15"></script>
+  <script defer src="futures.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -21,136 +23,388 @@
     <header class="wrap masthead">
       <a class="byline" href="../#research">← Sam Flanders</a>
       <nav aria-label="On this page">
-        <a href="#wave">The wave</a><a href="#launch">First movers</a><a href="#assurance">Assurance</a>
+        <a href="#wave">The wave</a><a href="#launch">First movers</a><a href="#assurance">Assurance</a><a href="#complexity">Stacks</a><a href="#welfare">Value</a><a href="#futures">Three futures</a>
       </nav>
     </header>
     <main id="main">
       <section class="wrap hero" aria-labelledby="title">
         <div class="hero-banner">
-          <img class="hero-art" src="banner.webp?v=2" alt="People build software in a sunlit city on the left. On the right, a swarm descends on burning servers." fetchpriority="high" width="1672" height="941">
-          <h1 id="title"><span class="hero-title-opening">Apocalypse Averted,</span> <span>Paradise Deferred:</span> <small>Software Adoption When AI Accelerates Vulnerability Discovery</small></h1>
+          <img class="hero-art" src="banner.webp?v=3" alt="People build software in a sunlit city on the left. On the right, a swarm descends on burning servers." fetchpriority="high" width="1672" height="941">
+          <h1 id="title"><span class="hero-title-opening">AIpocalypse Now?</span> <small>Software Adoption When AI Accelerates Vulnerability Discovery</small></h1>
         </div>
         <div class="hero-copy">
           <p class="lede">AI makes software cheap to build and its flaws quick to find.</p>
-          <p class="finding">If repairs keep pace, the attack wave subsides on software already in use, but a promising new library may never reach users unless someone pays to test it.</p>
-          <a class="pill" href="#story">Read the story <span aria-hidden="true">↓</span></a>
         </div>
       </section>
       <div class="body">
+        <section class="wrap findings" aria-label="Key findings">
+          <div class="finding-cards">
+            <a href="#wave"><h3>Fast attacks can be self-limiting</h3><p>Attacks on software in use reveal flaws. When maintainers fix those flaws promptly, the wave passes.</p></a>
+            <a href="#launch"><h3>A tax on novelty</h3><p>Faster attacks raise the cost of early adoption. Above a release’s launch cutoff, no one goes first on their own.</p></a>
+            <a href="#assurance"><h3>A ceiling on testing costs</h3><p>When auditors have the same AI tools and fixing costs fall with them, the audit bill can level off.</p></a>
+            <a href="#welfare"><h3>Niche tools are lost first</h3><p>Even a bounded testing bill can go unfunded. Fewer incidents can hide the value of tools that never launch.</p></a>
+          </div>
+        </section>
         <section id="story" class="wrap story" aria-labelledby="story-title">
           <div class="story-copy">
-            <h2 id="story-title">Who gets to build for the open internet?</h2>
-            <p>The promise of AI coding is that almost any useful idea can have software of its own. A developer can take libraries shared on GitHub, ask an AI assistant to connect them, and have a working tool in hours. Even a job that matters to only a few people can be worth automating when the cost of building a first version falls close to zero.</p>
-            <p>Attackers have gained speed, too. Anthropic documented an <a href="https://www.anthropic.com/news/disrupting-AI-espionage">AI-directed espionage campaign</a> that targeted roughly 30 organizations and successfully broke into several. In 2026, Google observed attackers compromise a cloud resource and then use AI agents to plan, build and <a href="https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai">launch a credential-theft campaign in under six hours</a>. Even a tool that costs almost nothing to build can handle data worth stealing.</p>
-            <p>Can the teams that keep the internet running defend what they build? Public disclosures of flaws <a href="https://www.ibm.com/think/x-force/ai-vulnerability-discovery">rose nearly sevenfold</a> across four major software ecosystems in the first nine months of 2026 compared with the same period in 2025. <a href="https://cert.europa.eu/blog/ai-vulnerability-discovery-defenders-must-adapt">Each fix still takes work to deliver</a>. The fear for the open internet is that small teams will take useful services offline and users will come to trust <a href="https://www.theatlantic.com/technology/2026/10/the-safe-internet-is-shrinking/689130/">only the handful of providers that can afford to defend them</a>. AI could put software development within almost anyone’s reach while putting the cost of running it safely beyond many of them.</p>
-            <h3>What this means for the first user</h3>
-            <p>A small logistics firm finds a new library that could save it hours of manual work. Trying it on a few sample orders is cheap. Using it for real shipments puts customer orders at risk.</p>
-            <p>With an established library, earlier users have already uncovered flaws and maintainers have shipped fixes. The firm would like other users to go first with the new library, too. If everyone waits, who will uncover the first flaw?</p>
+            <h2 id="story-title">Falling Development Costs and Rising Attacks</h2>
+            <p>The promise of AI coding is that almost any useful idea can become software. Between agentic coding and free libraries on platforms like GitHub, sophisticated software can be built in hours or even minutes. Even a job that matters to only a few people can be worth automating when the cost of building a first version falls close to zero.</p>
+            <p>Attackers have gained speed, too. Anthropic documented an <a href="https://www.anthropic.com/news/disrupting-AI-espionage">AI-directed espionage campaign</a> that targeted roughly 30 organizations and succeeded in a small number of cases. In 2026, Google observed attackers compromise a cloud resource and then use AI agents to plan, build and <a href="https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai">launch a credential-theft campaign in under six hours</a>. Even a tool that costs almost nothing to build can handle data worth stealing.</p>
+            <p>Can the teams that keep the internet running defend what they build? Public disclosures of flaws <a href="https://www.ibm.com/think/x-force/ai-vulnerability-discovery">rose nearly sevenfold</a> across four major software ecosystems in the first nine months of 2026 compared with the same period in 2025. <a href="https://cert.europa.eu/blog/ai-vulnerability-discovery-defenders-must-adapt">Each fix still takes work to deliver</a>. The fear for the open internet is that small teams will take useful services offline and users will come to trust <a href="https://www.theatlantic.com/technology/2026/10/the-safe-internet-is-shrinking/689130/">only the handful of providers that can afford to defend them</a>.</p>
+            <p>The paper finds that faster attacks can be self-limiting for software in use. When incidents reveal flaws and maintainers fix them promptly, the wave subsides. Auditors can also use the same AI tools to find flaws before launch. Early adopters still bear the initial risk, so new software can get cheaper to build and harder to adopt at the same time. That is why the promise of near-free software is deferred.</p>
+            <h3>Custom software for an island power grid</h3>
+            <p>A small software company helps a remote island run its power grid. Its tested scheduler keeps a diesel generator running as a precaution. A specialized open-source library could help the island run on solar and batteries for longer. Few utilities need such a library, but the fuel savings can be substantial. One island’s solar-and-battery project <a href="https://www.nrel.gov/docs/fy19osti/74747.pdf#page=15">saved roughly 1.7 million liters of diesel a year</a>.</p>
+            <p>AI makes it cheap to adapt the new library to the island’s equipment. The company still has to decide whether to stick with the tested scheduler or be among the first to trust the new code on a live grid.</p>
             <p class="story-takeaway">The economic cost can show up in the tools people never try, even as they have more software to choose from.</p>
             <a class="story-link" href="#wave">See how the timing changes <span aria-hidden="true">↓</span></a>
           </div>
           <aside class="evidence" aria-labelledby="evidence-title">
             <h3 id="evidence-title">The disclosure surge</h3>
-            <p class="evidence-number">~1,500 <span aria-hidden="true">→</span><span class="visually-hidden"> to </span>10,000+</p>
+            <dl class="disclosure-bars">
+              <div style="--disclosure-width:14.75%"><dt>2025</dt><dd>≈1,493</dd></div>
+              <div style="--disclosure-width:100%"><dt>2026</dt><dd>10,124+</dd></div>
+            </dl>
             <p>Publicly disclosed vulnerabilities in software from Microsoft, Oracle, Google Chrome and Apache, comparing January–September 2025 with the same months in 2026.</p>
             <p class="note">These figures count <a href="https://www.ibm.com/think/x-force/ai-vulnerability-discovery">public disclosures</a>. They leave open how much of the increase came from AI and how many flaws were used in attacks.</p>
           </aside>
         </section>
-        <section id="wave" class="wrap section">
-          <div class="section-copy reveal">
-            <p class="eyebrow">Software already in use</p>
-            <h2>More incidents arrive early.</h2>
-            <p>Start with the software the logistics firm already runs. A jump in discovery speed can crowd incidents that might have trickled in over years into a short period. When maintainers repair the easiest flaws and users install the fixes, the remaining weaknesses take more work to find. The incident rate can fall even while attackers retain their new capabilities.</p>
-            <details>
-              <summary>What if fixes take time to reach users?</summary>
-              <p>A flaw can be known and even patched while users are still exposed. In the model, a fixed delay in getting fixes to users leaves a window during which faster discovery drives losses up in proportion to capability. A limit on how many fixes maintainers can ship can have a similar effect.</p>
-            </details>
-            <details>
-              <summary>What if capability keeps rising?</summary>
-              <p>If capability keeps growing exponentially, fresh discoveries can keep pace with the protection from earlier repairs. Under the paper’s exponential risk assumption, incident risk then settles at a positive level. A faster rate of growth means a higher level of risk.</p>
-            </details>
+        <div class="experiment">
+          <div class="capability-bar">
+            <div class="wrap capability-control">
+              <label for="attacker-capability">Attacker capability <output id="capability-value" for="attacker-capability">5×</output></label>
+              <div class="capability-rail">
+                <input id="attacker-capability" type="range" min="1" max="20" step="0.1" value="5" aria-describedby="capability-note">
+                <div class="capability-ticks" aria-hidden="true"><span>1×</span><span class="capability-cutoff">4× launch cutoff</span><span>20×</span></div>
+              </div>
+              <p class="capability-help">Move the slider to see how the charts change.</p>
+              <p id="capability-note" class="visually-hidden">Changes every chart. The first-mover example stalls at 4×.</p>
+            </div>
           </div>
-          <figure class="chart reveal" aria-labelledby="wave-title">
-            <figcaption><h3 id="wave-title">The incident wave</h3><p>Turn up discovery speed and watch how steeply the incident rate falls. Then add a delay to see what happens while users wait for fixes.</p></figcaption>
-            <div class="controls">
-              <label for="wave-speed">Discovery capability <output id="wave-value" for="wave-speed">5×</output></label>
-              <input id="wave-speed" type="range" min="1" max="10" value="5" aria-describedby="wave-result">
-              <label class="check"><input type="checkbox" id="lag"> Add a patch rollout delay</label>
-            </div>
-            <div class="legend"><span class="muted-key">Original capability</span><span class="accent-key">Selected capability</span></div>
-            <canvas id="wave-chart" role="img" aria-label="Plot of incident risk over time at original and selected capability" aria-describedby="wave-result"></canvas>
-            <p class="readout" id="wave-result" aria-live="polite"></p>
-            <p class="note">Illustrative model curves. Both lines use the same rollout setting.</p>
-          </figure>
-        </section>
-        <section id="launch" class="wrap section">
-          <div class="section-copy reveal">
-            <p class="eyebrow">Software trying to launch</p>
-            <h2>Who pays for going first?</h2>
-            <p>Now consider the new library. The firm gets the time savings from day one and takes on the costs of any early incidents. Later users can benefit from the fixes those incidents prompt. In the paper’s baseline, if the initial expected cost is higher than even the most eager user’s immediate benefit, nobody volunteers. That is the <strong>launch cutoff</strong>.</p>
-            <details>
-              <summary>Would a tiny group of pioneers help?</summary>
-              <p>In the baseline, each installation is worth targeting on its own, so shrinking the group leaves risk per user unchanged. If attackers instead need many targets to justify the work, starting small can help. Background scrutiny by maintainers can also turn a stall into a delay.</p>
-            </details>
-            <details>
-              <summary>Why might a less popular tool still matter?</summary>
-              <p>A specialized library can be valuable to a small audience without generating enough private benefit for one user to pay for assurance. Some niche tools might have demonstrated wider uses after a trial. If nobody tries them, that evidence can be lost too.</p>
-            </details>
-          </div>
-          <figure class="chart reveal" aria-labelledby="launch-title">
-            <figcaption><h3 id="launch-title">The launch decision</h3><p>Raise discovery capability until the first user is better off waiting. How valuable would the tool have to be for someone to try it anyway?</p></figcaption>
-            <div class="controls">
-              <label for="launch-speed">Discovery capability <output id="launch-value" for="launch-speed">5×</output></label>
-              <input id="launch-speed" type="range" min="1" max="10" value="5" aria-describedby="launch-result">
-              <label for="benefit">Value to the keenest user <output id="benefit-value" for="benefit">4</output></label>
-              <input id="benefit" type="range" min="1" max="10" value="4" aria-describedby="launch-result">
-            </div>
-            <div class="comparison" id="launch-chart" aria-hidden="true">
-              <div class="bar"><span>Launch risk</span><div><i id="hazard-bar"></i></div></div>
-              <div class="bar benefit"><span>Benefit</span><div><i id="benefit-bar"></i></div></div>
-            </div>
-            <p class="readout" id="launch-result" aria-live="polite"></p>
-            <p class="note">Normalized model units. A user who exactly breaks even may still wait.</p>
-          </figure>
-        </section>
-        <section id="assurance" class="assurance">
-          <div class="wrap section">
-            <div class="section-copy reveal">
-            <p class="eyebrow">Paying for security before launch</p>
-            <h2>Who has enough at stake to fund testing?</h2>
-            <p>A big shipping platform that would use the library across thousands of orders might pay to investigate and fix flaws before public release. It could also run a limited pilot on its own systems and learn from using it. Faster discovery helps the testing team, too. The question is whether any one user, or a group willing to share the cost, stands to gain enough to pay the bill.</p>
-              <details>
-                <summary>Why might an affordable audit go unfunded?</summary>
-                <p>A sponsor pays the bill and receives only a share of the benefit. Once a flaw is fixed in shared code, other users gain too. A project can therefore be worth launching for users collectively, while no one beneficiary has enough at stake to fund it.</p>
+          <div class="experiment-content">
+            <section id="wave" class="wrap section chart-section">
+              <div class="section-copy reveal">
+                <h2>The cost of switching</h2>
+                <p>At launch, the company’s incident rate is <strong id="switching-ratio" class="switching-ratio">21× as high</strong> as with its tested scheduler. Long-term incidents grow more slowly than attacker capability when fixes are prompt. At this setting, the new library sees <strong id="switching-total" class="switching-ratio">1.82× as many incidents</strong> over about ten years as it would at 1×. The initial wave still falls on early adopters.</p>
+              </div>
+              <figure class="chart reveal" aria-labelledby="wave-title">
+                <figcaption><h3 id="wave-title">The incident wave</h3><p>Coral shading shows extra incidents.</p></figcaption>
+                <div class="controls">
+                  <label class="check"><input type="checkbox" id="lag"> Add a 43-day patch delay</label>
+                </div>
+                <div class="legend wave-legend"><span class="muted-key">Baseline</span><span class="accent-key">Extra incidents</span><span class="mature-key">Tested scheduler today</span></div>
+                <canvas id="wave-chart" role="img" aria-label="Incident rates over time on a fixed scale. The shaded area shows extra expected incidents. The green reference line shows the tested scheduler’s rate today." aria-describedby="wave-result"></canvas>
+                <p class="readout" id="wave-result" aria-live="polite"></p>
+              </figure>
+              <div class="section-details">
+                <details>
+                  <summary>What if fixes take time to reach users?</summary>
+                  <p>A flaw can be known and even patched while users are still exposed. In the model, a fixed delay in getting fixes to users leaves a window during which faster discovery drives losses up in proportion to capability. A limit on how many fixes maintainers can ship can have a similar effect.</p>
+                </details>
+                <details>
+                  <summary>What if capability keeps rising?</summary>
+                  <p>With sustained exponential growth in capability, a well-maintained library can settle at a persistent incident rate as new discoveries offset past repairs. Fresh code still starts with its easiest flaws intact, so its opening incident rate rises with capability and pulls away from that of mature code. A broadly used library can also keep that ongoing rate lower if more use leads to faster repairs.</p>
+                </details>
+                <details>
+                  <summary>Model assumptions and sources</summary>
+                  <p>The area under each curve represents total expected incidents. The calendar scale uses the paper’s <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/alexopoulos">OpenSSL vulnerability-lifetime calibration</a>. The mature library starts at one-fifth the rate for new code at 1× capability. The same <a href="https://www.verizon.com/business/resources/T983/reports/2026-dbir-data-breach-investigations-report.pdf#page=17">43-day remediation benchmark</a> applies to both curves when delay is enabled.</p>
+                </details>
+              </div>
+            </section>
+            <section id="launch" class="wrap section chart-section">
+              <img class="experiment-illustration" src="go-first.webp" width="1440" height="480" loading="lazy" decoding="async" alt="A group waits at the edge of an attack wave while one software component crosses ahead.">
+              <div class="section-copy reveal">
+                <p class="eyebrow">Software trying to launch</p>
+                <h2>Who goes first?</h2>
+                <p>Companies with the most fuel to save go first. Their use leads to fixes that make the library safer for others. Faster attacks shrink that first group and slow adoption. Above the <strong>launch cutoff</strong>, everyone waits and adoption stalls.</p>
+                <p>This is a <strong>tax on novelty</strong>. For the same user benefits, the most untested exposure a release can carry and still launch without a sponsor is <strong id="launch-exposure-limit">20%</strong> of the 1× limit. Tools with a smaller attack surface can still find pioneers.</p>
+              </div>
+              <figure class="chart reveal" aria-labelledby="launch-title">
+                <figcaption><h3 id="launch-title">Will the library spread?</h3><p>Adoption at the selected attacker capability, alongside three reference paths.</p></figcaption>
+                <div class="adoption-crowd">
+                  <div class="crowd-heading"><h4>100 potential users</h4><button type="button" class="play-control" id="crowd-play" aria-label="Play adoption timeline"><span aria-hidden="true">▶</span> <span>Play adoption</span></button></div>
+                  <div id="crowd-grid" class="crowd-grid" aria-hidden="true"></div>
+                  <div class="crowd-timeline">
+                    <span aria-hidden="true">Release</span>
+                    <progress id="crowd-progress" aria-label="Adoption timeline progress" value="0" max="1"></progress>
+                    <span aria-hidden="true">Later</span>
+                  </div>
+                  <p id="crowd-result" class="crowd-result"></p>
+                  <p id="crowd-status" class="visually-hidden" aria-live="polite"></p>
+                  <p class="note">The users with most to gain are shown first. Below 4×, pioneers join and help generate fixes.</p>
+                </div>
+                <div class="legend launch-legend" aria-hidden="true"><span class="accent-key">Selected capability</span><span class="launch-one-key">1×</span><span class="launch-two-key">2×</span><span class="launch-three-key">3×</span></div>
+                <canvas id="launch-chart" role="img" aria-label="Share of potential users who adopt over time at the selected capability, with reference paths at 1×, 2× and 3×" aria-describedby="launch-result"></canvas>
+                <p class="readout" id="launch-result" aria-live="polite"></p>
+                <p class="note">In this example, everyone knows about the release, users value it differently, and repairs come from use. Without a sponsor, adoption stalls at 4× capability.</p>
+              </figure>
+              <div class="section-details">
+                <details>
+                  <summary>Would a tiny group of pioneers help?</summary>
+                  <p>In the baseline, each installation is worth targeting on its own, so shrinking the group leaves risk per user unchanged. If attackers instead need many targets to justify the work, starting small can help. Background scrutiny by maintainers can also turn a stall into a delay.</p>
+                </details>
+                <details>
+                  <summary>Why might a less popular tool still matter?</summary>
+                  <p>A specialized library can be valuable to a small audience without generating enough private benefit for one user to pay for assurance. Some niche tools might have demonstrated wider uses after a trial. If nobody tries them, that evidence can be lost too.</p>
+                </details>
+              </div>
+            </section>
+            <section id="assurance" class="assurance">
+              <div class="wrap section chart-section">
+                <div class="section-copy reveal">
+                  <p class="eyebrow">Paying for security before launch</p>
+                  <h2>What does it cost to test before launch?</h2>
+                  <p>Above the launch cutoff, nobody goes first on their own. A supplier serving many remote grids could pay to audit the library and publish the fixes. Island utilities could share the bill if no single island stands to save enough to pay alone.</p>
+                  <p><strong>The audit bill approaches a ceiling when auditors have the same AI tools as attackers and fixing costs fall with them.</strong> The tools help the sponsor bring the new release down to the same risk target as capability rises.</p>
+                </div>
+                <figure class="chart reveal" aria-labelledby="audit-title">
+                  <figcaption><h3 id="audit-title">The audit bill has a ceiling</h3><p>The supplier pays testers to find and fix enough flaws for a quarter of users to adopt at launch.</p></figcaption>
+                  <canvas id="audit-chart" role="img" aria-label="Audit cost to meet the launch target, with a dotted line marking the maximum bill" aria-describedby="audit-curve-result audit-curve-note"></canvas>
+                  <p class="readout" id="audit-curve-result" aria-live="polite"></p>
+                  <p class="note" id="audit-curve-note">The fixed audit fee kicks in just above 3.25×, when a quarter of users would no longer adopt at launch without testing. Finding any pioneers is easier. Unsponsored launch stalls at 4× (orange). The horizontal dotted line shows the cost ceiling.</p>
+                  <details class="audit-program-details">
+                    <summary>Compare an audit and a pilot</summary>
+                    <p>An audit pays testers to find and fix flaws before use. In a pilot, the supplier runs the library on a few of its own grids. It bears the incident costs and uses what it learns to make repairs.</p>
+                    <div class="legend" aria-hidden="true"><span class="accent-key">Paid testing</span><span class="pilot-key">Pilot setup and net losses</span></div>
+                    <dl class="audit-options" id="audit-options">
+                      <div data-audit-program="audit"><dt>Audit only</dt><dd><div class="audit-bar" aria-hidden="true"><span></span><span></span></div><output>—</output></dd></div>
+                      <div data-audit-program="pilot"><dt>Pilot only</dt><dd><div class="audit-bar" aria-hidden="true"><span></span><span></span></div><output>—</output></dd></div>
+                      <div data-audit-program="mixed"><dt>Audit + pilot</dt><dd><div class="audit-bar" aria-hidden="true"><span></span><span></span></div><output>—</output></dd></div>
+                    </dl>
+                    <p class="note">The vertical mark shows the audit-only ceiling at 100%, including the fixed fee.</p>
+                    <p class="readout" id="audit-result" aria-live="polite"></p>
+                    <dl class="audit-metrics">
+                      <div><dt>Exposure after audit</dt><dd><strong id="audit-exposure">—</strong> of original exposure <meter id="audit-exposure-meter" min="0" max="1" value="0" aria-hidden="true"></meter></dd></div>
+                      <div><dt>Exposure at public launch</dt><dd><strong id="launch-exposure">—</strong> of original exposure <meter id="launch-exposure-meter" min="0" max="1" value="0" aria-hidden="true"></meter></dd></div>
+                    </dl>
+                    <p class="note audit-pilot-note">If the supplier runs a pilot, repairs during the pilot take exposure from the first meter to the second.</p>
+                  </details>
+                </figure>
+                <div class="section-details">
+                  <details>
+                    <summary>What does an audit buy, and who can pay?</summary>
+                    <p>An audit that meets a fixed launch target gives users the same starting incident risk at any capability that requires an audit. In this example, that target is 3.25 in the same units as the benefits of adoption. At that risk, the quarter of users with the most to gain are willing to adopt.</p>
+                    <p>A sponsor pays the bill and receives only a share of the benefit. Once a flaw is fixed in shared code, other users gain too. A project can therefore be worth launching for users collectively, while no one beneficiary has enough at stake to fund it.</p>
+                  </details>
+                  <details>
+                    <summary>What determines the cost ceiling?</summary>
+                    <p>The ceiling assumes that the same gains in productivity extend to repairs. A separate repair cost per unit of security improvement that stays fixed can make the bill keep rising. Continued capability growth can also require further testing after launch.</p>
+                    <p>The illustration uses the paper’s equal-tools benchmark with repairs driven by use, one pilot size, and fixed charges for starting an audit or pilot. The pilot has up to 0.25 units of model time before launch. The supplier funds the cheapest option that meets the deadline if the launch is worth the cost.</p>
+                  </details>
+                </div>
+              </div>
+            </section>
+            <section id="complexity" class="wrap stack-section reveal" aria-labelledby="complexity-title">
+              <img class="experiment-illustration" src="complexity.webp" width="1440" height="480" loading="lazy" decoding="async" alt="A small network beside a denser network with many more connections.">
+              <h2 id="complexity-title">When is a custom stack worth it?</h2>
+              <p class="stack-intro">The island can connect its scheduler and battery library using a configuration other grids already test. A custom connection could make better use of the island’s equipment, but this island would be the first to test that combination in the field.</p>
+              <div class="stack-figures">
+                <figure class="chart" aria-labelledby="stack-launch-title">
+                  <figcaption><h3 id="stack-launch-title">Launching without an audit</h3><p>The vertical mark shows the benefit. The stack pays off when launch risk stays below it.</p></figcaption>
+                  <div class="stack-diagram" aria-hidden="true"><span>Scheduler</span><span class="stack-connection">Connection</span><span>Battery library</span></div>
+                  <div class="legend" aria-hidden="true"><span class="pilot-key">Libraries</span><span class="accent-key">Connection</span></div>
+                  <dl class="stack-bars">
+                    <div data-stack="shared">
+                      <dt>Shared connection</dt>
+                      <dd>
+                        <div class="stack-track" aria-hidden="true"><span class="libraries-risk"></span><span class="connection-risk"></span></div>
+                        <output>—</output>
+                      </dd>
+                    </div>
+                    <div data-stack="custom">
+                      <dt>Custom connection</dt>
+                      <dd>
+                        <div class="stack-track" aria-hidden="true"><span class="libraries-risk"></span><span class="connection-risk"></span></div>
+                        <output>—</output>
+                      </dd>
+                    </div>
+                  </dl>
+                  <p class="readout" id="stack-result" aria-live="polite"></p>
+                  <p class="note">Illustrative launch risk and benefits in the same units. Both options use the same libraries.</p>
+                </figure>
+                <div>
+                  <p class="readout" id="stack-audit-result">As attacker capability rises, extra exposure adds less to the audit bill. Code that is harder to investigate and repair adds more.</p>
+                  <details>
+                    <summary id="stack-audit-title">When a sponsor pays for testing</summary>
+                    <figure class="chart" aria-labelledby="stack-audit-title">
+                      <figcaption><p>The bars show the extra cost relative to the original stack’s audit ceiling.</p></figcaption>
+                      <dl class="stack-bars">
+                        <div>
+                          <dt>Twice the initial exposure</dt>
+                          <dd>
+                            <div class="stack-track" aria-hidden="true"><span class="connection-risk" id="stack-exposure-bar"></span></div>
+                            <output id="stack-exposure-cost">—</output>
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Twice as hard to investigate and repair</dt>
+                          <dd>
+                            <div class="stack-track" aria-hidden="true"><span class="libraries-risk" id="stack-repair-bar"></span></div>
+                            <output id="stack-repair-cost">—</output>
+                          </dd>
+                        </div>
+                      </dl>
+                      <p class="note">Each bar changes one property at a time under the paper’s equal-tools audit benchmark.</p>
+                    </figure>
+                  </details>
+                </div>
+              </div>
+            </section>
+            <section id="welfare" class="wrap stack-section reveal" aria-labelledby="welfare-title">
+              <img class="experiment-illustration" src="lost-value.webp" width="1440" height="480" loading="lazy" decoding="async" alt="A few software tools are in use while shelves of specialized tools remain unopened.">
+              <h2 id="welfare-title">What is lost?</h2>
+              <p class="stack-intro">As attacker capability rises, more projects need someone to pay for an audit or a pilot. Projects with small audiences often can’t cover that bill, even when the software would be valuable to its users.</p>
+              <div class="welfare-controls controls">
+                <div>
+                  <label for="welfare-niche-share">Proportion of projects that are niche <output id="welfare-niche-share-value" for="welfare-niche-share">91%</output></label>
+                  <input id="welfare-niche-share" type="range" min="5" max="95" step="1" value="91" aria-describedby="welfare-niche-note">
+                  <p class="note" id="welfare-niche-note">Here, niche means a potential audience under five times the smallest audience in the model.</p>
+                </div>
+              </div>
+              <figure class="chart project-shelf" id="project-shelf" aria-labelledby="project-shelf-title">
+                <figcaption><h3 id="project-shelf-title">The project shelf</h3><p>400 potential projects, ordered from the smallest audience to the largest. Bigger tiles represent larger audiences.</p></figcaption>
+                <div class="legend shelf-legend" aria-hidden="true"><span class="shelf-unsponsored">Launches on its own</span><span class="shelf-sponsored">Sponsor-funded testing</span><span class="shelf-stalled">Never launches</span></div>
+                <div class="shelf-grid" id="shelf-grid" aria-hidden="true"></div>
+                <p class="readout" id="shelf-result" aria-live="polite"></p>
+                <p class="note">This fixed sample illustrates the distribution used in the value chart. Sponsored projects use an audit, a pilot, or both.</p>
+              </figure>
+              <div id="welfare-results">
+                <div class="stack-figures">
+                  <figure class="chart" aria-labelledby="welfare-chart-title">
+                    <figcaption><h3 id="welfare-chart-title">How much value remains?</h3><p>Net value as a share of what the same projects deliver at 1×.</p></figcaption>
+                    <canvas id="welfare-chart" role="img" aria-label="Net value remaining as attacker capability rises" aria-describedby="welfare-curve-readout welfare-limit welfare-cutoff-note"></canvas>
+                    <p class="note" id="welfare-curve-readout" aria-live="polite"></p>
+                    <p class="note" id="welfare-limit"></p>
+                    <p class="note welfare-cutoff-note" id="welfare-cutoff-note">Orange marks the island example’s 4× cutoff. Projects in this chart have different cutoffs.</p>
+                  </figure>
+                  <figure class="chart" aria-labelledby="welfare-loss-title">
+                    <figcaption><h3 id="welfare-loss-title">Where the value goes</h3><p>Change from 1× as a share of baseline net value.</p></figcaption>
+                    <p class="readout" id="welfare-launches" aria-live="polite"></p>
+                    <dl class="welfare-breakdown">
+                      <div><dt>Projects that stop launching</dt><dd id="welfare-missing">—</dd></div>
+                      <div><dt>Testing and less time in use</dt><dd id="welfare-launch-cost">—</dd></div>
+                      <div><dt>Incidents on projects that still launch</dt><dd id="welfare-incidents">—</dd></div>
+                    </dl>
+                    <p class="readout" id="welfare-loss" aria-live="polite"></p>
+                  </figure>
+                </div>
+                <aside class="welfare-callout" aria-labelledby="welfare-callout-title">
+                  <h3 id="welfare-callout-title">Fewer incidents can hide lost value</h3>
+                  <p id="welfare-public-incidents" aria-live="polite"></p>
+                  <p>Projects that never launch generate zero public incidents. <a href="#track-launches">Track what fails to launch.</a></p>
+                </aside>
+              </div>
+              <details id="welfare-assumptions">
+                <summary>Assumptions behind the comparison</summary>
+                <p>Potential audiences follow a Pareto distribution with a fixed minimum of 0.06 and a niche cutoff of 0.30. A niche share of <var>p</var> sets the shape parameter <code>α = −ln(1 − p) / ln(5)</code>. The 91% default gives α about 1.5. The current value is <span id="welfare-tail-shape">1.496</span>. The example caps audiences at 6 so average audience size stays finite at low values of α.</p>
+                <p>Starting exposure varies independently of audience size. At 1×, the median project’s initial expected incident cost per user is half the benefit from use. Exposure follows a lognormal distribution with a log-scale standard deviation of one.</p>
+                <p>When initial risk outweighs the benefit, a sponsor pays for the cheapest feasible audit, pilot or combination if its gains cover the bill. The calculation uses Appendix B.4 and Table B2, and counts value to users and suppliers after incident and testing costs. The incident row compares public-use losses on projects that launch at both capability levels. Pilot losses count toward testing. The values are illustrative.</p>
               </details>
-              <details>
-                <summary>When does the audit bill stop rising?</summary>
-                <p>Defenders can use the same AI to find flaws more cheaply. Faster attackers also raise the standard a new library has to meet before users will trust it. In the paper’s benchmark, the minimum audit bill rises toward a ceiling even as each unit of testing becomes more productive. Costly repairs or continued growth in attacker capability can make readiness more expensive.</p>
-              </details>
-            </div>
-            <figure class="assurance-art reveal">
-              <img src="assurance.webp" alt="A fresh component enters a test rig, then a repaired component is duplicated for wider use" width="1200" height="800" loading="lazy">
-              <figcaption><span>New component</span><span>Funded testing</span><span>Public release</span></figcaption>
-            </figure>
+            </section>
           </div>
-        </section>
-        <section class="wrap implications reveal" aria-labelledby="implications">
-          <p class="eyebrow">What changes downstream</p>
-          <h2 id="implications">More code. Fewer components people trust.</h2>
-          <p>The logistics firm might build its app with familiar pieces and keep handling the unusual file format by hand. A large platform might pay to make the new library safe enough to use. Multiply those decisions across many projects and you get the paper’s prediction. Teams can build more applications while relying on a narrower set of well-maintained libraries and familiar combinations. Useful tools with small audiences may have the hardest time finding a first user or a sponsor.</p>
-          <details>
-            <summary>When does an incumbent gain an advantage?</summary>
-            <p>A maintained, widely used library can benefit from repeated repairs. If it learns faster in use than a new rival, the additional risk from switching grows with discovery capability. If both mature at the same speed, the switching disadvantage is bounded. An incumbent that stops receiving fixes loses much of that protection.</p>
-          </details>
-          <details>
-            <summary>What is a prediction and what is observed?</summary>
-            <p>The paper uses published vulnerability lifetimes to inform its orders of magnitude. The charts here illustrate mechanisms from the theory. Predictions about which tools launch, who funds them and whether stacks converge are questions for future measurement.</p>
-          </details>
+        </div>
+        <section id="futures" class="wrap section futures" aria-labelledby="implications">
+          <div class="section-copy">
+            <h2 id="implications">Three futures for software</h2>
+            <p>The outcome depends on how quickly fixes reach users, how safe new code is at launch, and who can pay for testing.</p>
+            <dl class="futures-summary">
+              <div>
+                <dt>Apocalypse</dt>
+                <dd>When fixes can’t keep pace, the backlog grows and users bear more incidents as attackers get faster.</dd>
+              </div>
+              <div>
+                <dt>The middle ground</dt>
+                <dd>Repairs can bring the wave under control. Tested components gain an advantage, and some niche projects never launch because nobody can fund testing.</dd>
+              </div>
+              <div>
+                <dt>Near-free software</dt>
+                <dd>If new code gets safer fast enough or testing gets cheap enough, more teams can afford to adopt what AI makes cheap to build.</dd>
+              </div>
+            </dl>
+          </div>
+          <section id="futures-explorer" class="chart futures-explorer" aria-labelledby="futures-explorer-title">
+            <h3 id="futures-explorer-title">Futures explorer</h3>
+            <div class="futures-interaction">
+              <fieldset class="futures-controls" aria-describedby="futures-scope">
+                <legend class="visually-hidden">Scenario assumptions</legend>
+                <label class="future-switch"><span>Repair keeps pace</span><input type="checkbox" role="switch" name="repair" checked></label>
+                <label class="future-switch"><span>Defenders have equal tools</span><input type="checkbox" role="switch" name="tools" checked></label>
+                <label class="future-switch"><span>AI code gets safer faster than attacks improve</span><input type="checkbox" role="switch" name="safer"></label>
+                <label class="future-switch"><span>Attacker capability keeps growing</span><input type="checkbox" role="switch" name="growth"></label>
+                <p class="note" id="futures-scope">The explorer assumes risk thins out quickly as code is hardened and better tools lower repair costs. Turning equal tools off represents a widening gap.</p>
+              </fieldset>
+              <div class="future-outcome" data-outcome="middle">
+                <div aria-live="polite" aria-atomic="true">
+                  <h4 id="future-outcome-title">The middle ground</h4>
+                  <p id="future-outcome-reason">The wave passes. The launch bill levels off, and the novelty tax still leaves some niche projects unfunded.</p>
+                </div>
+                <a id="future-outcome-link" href="#welfare">See what value is lost</a>
+              </div>
+            </div>
+          </section>
+          <div class="section-details futures-details">
+            <details>
+              <summary>What keeps the attack wave under control?</summary>
+              <table class="futures-table" role="table" aria-label="Conditions for containing faster attacks">
+                <thead role="rowgroup">
+                  <tr role="row"><th scope="col" role="columnheader">Condition</th><th scope="col" role="columnheader">If it holds</th><th scope="col" role="columnheader">If it fails</th></tr>
+                </thead>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Fixes reach users as fast as flaws are found</th>
+                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it holds</span>On the exponential frontier, lifetime losses grow logarithmically. At high capability, each tenfold increase adds about the same number of incidents.</td>
+                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it fails</span>With a fixed patch delay or a fixed repair capacity, losses eventually grow in proportion to capability. <span class="futures-proposition">(Proposition 2)</span></td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Defenders have the same tools, and fixing gets cheaper with them</th>
+                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it holds</span>Assurance costs have a ceiling when risk thins out quickly and each round of repair gets cheaper with discovery.</td>
+                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it fails</span>The audit bill keeps rising if each round of remediation still carries a fixed cost. <span class="futures-proposition">(Proposition 7(b))</span></td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Flaws thin out quickly as code is hardened</th>
+                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it holds</span>Each round of hardening cuts a fixed share of remaining risk on the exponential frontier. Risk falls back after a one-time wave. Sustained growth can leave a plateau.</td>
+                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it fails</span>With a long tail of deep flaws, losses grow as a power of capability. With sustained exponential growth, incident risk keeps rising. <span class="futures-proposition">(Propositions 1 and 10)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
+            <details>
+              <summary>What could make new software cheap to adopt?</summary>
+              <ul class="futures-list">
+                <li><strong>AI could write safer code faster than attackers improve.</strong> The novelty tax rises only if attacker gains outpace improvements in the safety of new code. Veracode found little progress in its early tests and <a href="https://www.veracode.com/press-release/veracode-finds-first-meaningful-gain-in-ai-code-security-since-2025-as-average-pass-rate-hits-62/">some improvement by October 2026</a>. Whether safety is improving faster than attack capability remains open.</li>
+                <li><strong>Automated testing and repair could make the audit bill small.</strong> Gains in finding flaws matter more when fixing them gets cheaper too.</li>
+                <li><strong>Pooled or public funding could spread the bill.</strong> A valuable niche component could launch when users’ combined gains cover testing.</li>
+                <li><strong>Shared learning could make small trials more productive.</strong> Shared fuzzing and coordinated disclosure can spread fixes from a small deployment to everyone using the component.</li>
+              </ul>
+            </details>
+            <details>
+              <summary>How will we know which future is unfolding?</summary>
+              <ul class="futures-list">
+                <li><strong>Disclosures on mature code.</strong> A wave that fades would fit a one-time jump. A sustained plateau would fit continued capability growth.</li>
+                <li><strong>The share patched and the time to patch.</strong> Compare both with disclosure growth. On November 2, 2026, <a href="https://red.anthropic.com/2026/cvd/">Anthropic’s dashboard</a> listed 629 of 5,087 reported vulnerabilities as patched upstream. Those fixes still need to reach users.</li>
+                <li><strong>Audit and repair prices.</strong> Track the bill for bringing a new component to a comparable level of launch risk.</li>
+                <li><strong>Who gets widely used libraries started.</strong> Track the share that begin inside large organizations or whose testing is funded by a pool.</li>
+                <li><strong>Flaws in AI-written and human-written code.</strong> Compare similar tasks over time and track how fast discovery capability is improving over the same period.</li>
+              </ul>
+            </details>
+          </div>
+          <section id="decisionmakers" class="futures-guidance" aria-labelledby="what-follows-title">
+            <h3 id="what-follows-title">What follows</h3>
+            <dl class="futures-summary">
+              <div id="track-launches"><dt>Measure repairs and missed launches</dt><dd>Track how long fixes take to reach users and which useful projects are delayed or abandoned.</dd></div>
+              <div><dt>Invest in repair capacity</dt><dd>Budget for diagnosing, fixing, and shipping patches as discovery speeds up.</dd></div>
+              <div><dt>Share the testing bill</dt><dd>Pool funding when a niche tool is worth testing for users collectively and no one can pay alone.</dd></div>
+            </dl>
+          </section>
         </section>
       </div>
     </main>
     <footer class="wrap footer">
-      <div><p>Based on the December 2026 working paper <cite>Apocalypse Averted, Paradise Deferred: Software Adoption When AI Accelerates Vulnerability Discovery</cite> (revision 31). Concept illustrations generated with AI.</p></div>
+      <div>
+        <strong>AIpocalypse Now?</strong>
+        <p><a href="working-paper.pdf">Read the working paper (PDF)</a></p>
+        <p><b>Suggested citation</b><br>Flanders, Sam. 2026. <cite>Apocalypse Averted, Paradise Deferred: Software Adoption When AI Accelerates Vulnerability Discovery</cite>. Working paper, revision 35, December 5.</p>
+        <p>Concept illustrations generated with AI.</p>
+      </div>
       <a href="../#research">Back to research ↗</a>
     </footer>
   </div>
