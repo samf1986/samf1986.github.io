@@ -241,13 +241,6 @@
               <img class="experiment-illustration" src="lost-value.webp?v=4" width="1440" height="480" loading="lazy" decoding="async" alt="A few general-purpose software tools are available, while shelves of specialized tools are marked unavailable.">
               <h2 id="welfare-title">What is lost?</h2>
               <p class="stack-intro">As attacker capability rises, more projects need someone to pay for an audit or a pilot. Projects with small audiences often can’t cover that bill, even when the software would be valuable to its users.</p>
-              <div class="welfare-controls controls">
-                <div>
-                  <label for="welfare-niche-share">Proportion of projects that are niche <output id="welfare-niche-share-value" for="welfare-niche-share">91%</output></label>
-                  <input id="welfare-niche-share" type="range" min="5" max="95" step="1" value="91" aria-describedby="welfare-niche-note">
-                  <p class="note" id="welfare-niche-note">Here, niche means a potential audience under five times the smallest audience in the model.</p>
-                </div>
-              </div>
               <figure class="chart project-shelf" id="project-shelf" aria-labelledby="project-shelf-title">
                 <figcaption><h3 id="project-shelf-title">The project shelf</h3><p>400 potential projects, ordered from the smallest audience to the largest. Bigger tiles represent larger audiences.</p></figcaption>
                 <div class="legend shelf-legend" aria-hidden="true"><span class="shelf-unsponsored">Launches on its own</span><span class="shelf-sponsored">Sponsor-funded testing</span><span class="shelf-stalled">Never launches</span></div>
@@ -255,6 +248,13 @@
                 <p class="readout" id="shelf-result" aria-live="polite"></p>
                 <p class="note">This fixed sample illustrates the distribution used in the value chart. Sponsored projects use an audit, a pilot, or both.</p>
               </figure>
+              <div class="welfare-controls controls">
+                <div>
+                  <label for="welfare-niche-share">Proportion of projects that are niche <output id="welfare-niche-share-value" for="welfare-niche-share">91%</output></label>
+                  <input id="welfare-niche-share" type="range" min="5" max="95" step="1" value="91" aria-describedby="welfare-niche-note">
+                  <p class="note" id="welfare-niche-note">Here, niche means a potential audience under five times the smallest audience in the model.</p>
+                </div>
+              </div>
               <div id="welfare-results">
                 <div class="stack-figures">
                   <figure class="chart" aria-labelledby="welfare-chart-title">
