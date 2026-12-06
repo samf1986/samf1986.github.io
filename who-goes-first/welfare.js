@@ -2,7 +2,6 @@
 
 (() => {
   const byId = (id) => document.getElementById(id);
-  const speed = byId("attacker-capability");
   const nicheShareControl = byId("welfare-niche-share");
   const plotCanvas = byId("welfare-chart");
   const shelfGrid = byId("shelf-grid");
@@ -21,7 +20,8 @@
   const mixedStock = 1 / (1 + auditPrice);
   const medianExposure = 0.5;
   const curveColor = "#5b468b";
-  const plotCapabilities = [1, 1.25, 1.5, 1.75, ...Array.from({ length: 19 }, (_, index) => index + 2)];
+  const logSamples = Array.from({ length: 27 }, (_, index) => maxCapability ** ((index + 1) / 28));
+  const plotCapabilities = [...new Set([...capabilityTicks, 5, ...logSamples])].sort((first, second) => first - second);
 
   function launchProgram(initialStock, auditedStock) {
     const auditCost = auditedStock > initialStock ? auditFee + auditPrice * (auditedStock - initialStock) : 0;
@@ -143,7 +143,7 @@
   let lastShelfMix;
 
   function updateShelf() {
-    const capability = Number(speed.value);
+    const capability = readCapability();
     const nicheShare = Number(nicheShareControl.value) / 100;
     if (lastShelfMix !== nicheShare) {
       lastShelfMix = nicheShare;
@@ -299,7 +299,7 @@
   const percent = (share) => (100 * share).toFixed(1) + "%";
 
   function updateWelfare() {
-    const capability = Number(speed.value);
+    const capability = readCapability();
     displayedCapability = capability;
     const nichePercent = Number(nicheShareControl.value);
     if (series?.nichePercent !== nichePercent) {
@@ -351,7 +351,7 @@
     updateWelfare();
   }
 
-  speed.addEventListener("input", updateValueCharts);
+  capabilityControl.addEventListener("input", updateValueCharts);
   nicheShareControl.addEventListener("input", updateValueCharts);
   new ResizeObserver(() => drawValueCurve(displayedCapability, series, remaining)).observe(plotCanvas);
   updateValueCharts();

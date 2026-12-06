@@ -3,7 +3,8 @@
 const el = (id) => document.getElementById(id);
 const capabilityControl = el("attacker-capability");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const maxCapability = Number(capabilityControl.max);
+const stepsPerDecade = 100;
+const maxCapability = 10 ** (Number(capabilityControl.max) / stepsPerDecade);
 const rollout = el("lag");
 const canvas = el("wave-chart");
 const launchCanvas = el("launch-chart");
@@ -12,6 +13,18 @@ const auditRows = document.querySelectorAll("[data-audit-program]");
 const stackRows = document.querySelectorAll("[data-stack]");
 const launchCutoff = 4;
 const lowestBenefit = 1;
+const capabilityTicks = [1, 2, launchCutoff, 10, 20, 50, maxCapability];
+const capabilityPosition = (level) => stepsPerDecade * Math.log10(level);
+const markedCapabilities = new Map([...capabilityTicks, 5].map((level) => [Math.round(capabilityPosition(level)), level]));
+
+function readCapability() {
+  const position = Number(capabilityControl.value);
+  return markedCapabilities.get(position) ?? Number((10 ** (position / stepsPerDecade)).toFixed(2));
+}
+
+function capabilityPlotScale(capability) {
+  return 20 * Math.ceil(capability / 20);
+}
 
 function fitCanvas(element) {
   const width = element.clientWidth;
@@ -31,7 +44,7 @@ function drawCapabilityAxis(ctx, left, right, top, bottom) {
   const cutoffX = x(launchCutoff);
   ctx.save();
   ctx.textAlign = "center";
-  for (const tick of [1, 2, launchCutoff, 10, maxCapability]) {
+  for (const tick of capabilityTicks) {
     ctx.fillStyle = tick === launchCutoff ? "#a63d2b" : "#655b6e";
     ctx.fillText(tick + "×", x(tick), bottom + 15);
   }
@@ -49,7 +62,7 @@ function drawCapabilityAxis(ctx, left, right, top, bottom) {
 }
 
 function drawWave() {
-  const capability = Number(capabilityControl.value);
+  const capability = readCapability();
   const repairRate = 5;
   // OpenSSL anchor: pre-AI discovery intensity of about 12 over 23 years.
   const horizonYears = repairRate * 23 / 12;
@@ -68,17 +81,19 @@ function drawWave() {
   if (!plot) return;
   const { ctx, width, height } = plot;
 
-  const left = 28;
+  const scale = capabilityPlotScale(capability);
+  const left = scale > 20 ? 34 : 28;
   const right = width - 12;
   const top = 24;
   const bottom = height - 34;
   const x = (t) => left + (right - left) * t;
-  const y = (value) => bottom - (bottom - top) * value / maxCapability;
+  const y = (value) => bottom - (bottom - top) * value / scale;
   ctx.font = '11px "Segoe UI", system-ui, sans-serif';
   ctx.fillStyle = "#655b6e";
   ctx.fillText("Incident rate (1× new library starts at 1)", left, 13);
 
-  for (const rate of [0, 5, 10, 15, 20]) {
+  for (const share of [0, 0.25, 0.5, 0.75, 1]) {
+    const rate = share * scale;
     ctx.strokeStyle = "#e3dce6";
     ctx.beginPath();
     ctx.moveTo(left, y(rate));
@@ -93,10 +108,10 @@ function drawWave() {
   ctx.fillText("≈10 years", right, bottom + 19);
   ctx.textAlign = "left";
 
-  const wavePoints = (initialRate) => Array.from({ length: 151 }, (_, step) => {
-    const t = step / 150;
-    return [x(t), y(hazard(initialRate, t))];
-  });
+  // Sample more densely near launch and keep the patch-delay kink on the curve.
+  const times = [...new Set([delay, ...Array.from({ length: 201 }, (_, step) => (step / 200) ** 2)])]
+    .sort((first, second) => first - second);
+  const wavePoints = (initialRate) => times.map((t) => [x(t), y(hazard(initialRate, t))]);
   const baselinePoints = wavePoints(1);
   const selectedPoints = wavePoints(capability);
   const trace = (points) => {
@@ -132,7 +147,7 @@ function drawWave() {
   }
 }
 
-// Proposition 8 under incident-driven learning, applied to a 25% public launch target.
+// Proposition B.1 under incident-driven learning, applied to a 25% public launch target.
 const auditTarget = launchCutoff - 0.25 * (launchCutoff - lowestBenefit);
 const auditPrice = 0.1 * auditTarget;
 const auditFee = 0.01;
@@ -167,7 +182,7 @@ function auditPrograms(initialStock, deadline) {
 }
 
 function drawAuditCost() {
-  const capability = Number(capabilityControl.value);
+  const capability = readCapability();
   const initialStock = 1 / capability;
   const programs = auditPrograms(initialStock, pilotDeadline);
   const choices = Object.entries(programs);
@@ -205,7 +220,7 @@ function drawAuditCost() {
 }
 
 function drawAuditCurve() {
-  const capability = Number(capabilityControl.value);
+  const capability = readCapability();
   const billShare = (level) => level > auditTarget ? auditBill(1 / level, 1 / auditTarget) / auditCeiling : 0;
   const current = billShare(capability);
   el("audit-curve-result").textContent = current === 0
@@ -255,7 +270,7 @@ function drawAuditCurve() {
   ctx.moveTo(x(auditTarget), y(auditFee / auditCeiling));
   const steps = 120;
   for (let step = 1; step <= steps; step++) {
-    const level = auditTarget + (maxCapability - auditTarget) * step / steps;
+    const level = auditTarget * (maxCapability / auditTarget) ** (step / steps);
     ctx.lineTo(x(level), y(billShare(level)));
   }
   ctx.stroke();
@@ -283,7 +298,7 @@ function launchPath(capability, steps) {
 }
 
 function drawLaunch() {
-  const capability = Number(capabilityControl.value);
+  const capability = readCapability();
   const steps = 240;
   const shares = launchPath(capability, steps);
   const percent = (share) => Math.round(100 * share) + "%";
@@ -334,14 +349,14 @@ function drawLaunch() {
 }
 
 function drawStackTradeoffs() {
-  const capability = Number(capabilityControl.value);
+  const capability = readCapability();
   // Illustrative applications of Proposition 5 with identical component hazards.
   const librariesRisk = 0.8 * capability / (1 + 4 * capability);
   const freshConnectionRisk = 0.4 * capability;
   const sharedConnectionRisk = freshConnectionRisk / (1 + 2 * capability);
   const sharedBenefit = 1;
   const customBenefit = 2;
-  const riskScale = 0.4 * maxCapability + 0.2;
+  const riskScale = 0.4 * capabilityPlotScale(capability) + 0.2;
   const riskWidth = (risk) => (100 * risk / riskScale) + "%";
 
   for (const row of stackRows) {
@@ -374,7 +389,7 @@ function drawStackTradeoffs() {
 }
 
 function updateCapabilityCharts() {
-  const capability = capabilityControl.value;
+  const capability = readCapability();
   el("capability-value").textContent = capability + "×";
   capabilityControl.setAttribute("aria-valuetext", capability + " times baseline");
   drawWave();
@@ -386,6 +401,9 @@ function updateCapabilityCharts() {
 }
 
 capabilityControl.addEventListener("input", updateCapabilityCharts);
+capabilityControl.parentElement.style.setProperty(
+  "--launch-cutoff-position", capabilityPosition(launchCutoff) / Number(capabilityControl.max) * 100 + "%",
+);
 rollout.addEventListener("change", drawWave);
 new ResizeObserver(drawWave).observe(canvas);
 new ResizeObserver(drawLaunch).observe(launchCanvas);

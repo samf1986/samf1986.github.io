@@ -12,9 +12,9 @@
   <meta property="og:image" content="https://samf1986.github.io/who-goes-first/banner.webp?v=6">
   <meta property="og:url" content="https://samf1986.github.io/who-goes-first/">
   <link rel="icon" href="../academic-assets/favicon.png">
-  <link rel="stylesheet" href="style.css?v=44">
-  <script defer src="charts.js?v=28"></script>
-  <script defer src="welfare.js?v=15"></script>
+  <link rel="stylesheet" href="style.css?v=45">
+  <script defer src="charts.js?v=29"></script>
+  <script defer src="welfare.js?v=16"></script>
   <script defer src="futures.js?v=2"></script>
 </head>
 <body>
@@ -48,10 +48,11 @@
         <section id="story" class="wrap story" aria-labelledby="story-title">
           <div class="story-copy">
             <h2 id="story-title">Falling Development Costs and Rising Attacks</h2>
-            <p>The promise of AI coding is that almost any useful idea can become software. Between agentic coding and free libraries on platforms like GitHub, sophisticated software can be built in hours or even minutes. Even a job that matters to only a few people can be worth automating when the cost of building a first version falls close to zero.</p>
-            <p>Attackers have gained speed, too. Anthropic documented an <a href="https://www.anthropic.com/news/disrupting-AI-espionage">AI-directed espionage campaign</a> that targeted roughly 30 organizations and succeeded in a small number of cases. In 2026, Google observed attackers compromise a cloud resource and then use AI agents to plan, build and <a href="https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai">launch a credential-theft campaign in under six hours</a>. Even a tool that costs almost nothing to build can handle data worth stealing.</p>
-            <p>Can the teams that keep the internet running defend what they build? Public disclosures of flaws <a href="https://www.ibm.com/think/x-force/ai-vulnerability-discovery">rose nearly sevenfold</a> across four major software ecosystems in the first nine months of 2026 compared with the same period in 2025. <a href="https://cert.europa.eu/blog/ai-vulnerability-discovery-defenders-must-adapt">Each fix still takes work to deliver</a>. The fear for the open internet is that small teams will take useful services offline and users will come to trust <a href="https://www.theatlantic.com/technology/2026/10/the-safe-internet-is-shrinking/689130/">only the handful of providers that can afford to defend them</a>.</p>
-            <p>The paper finds that faster attacks can be self-limiting for software in use. When incidents reveal flaws and maintainers fix them promptly, the wave subsides. Auditors can also use the same AI tools to find flaws before launch. Early adopters still bear the initial risk, so new software can get cheaper to build and harder to adopt at the same time. That is why the promise of near-free software is deferred.</p>
+            <p>Agentic AI is speeding up cyberattacks and helping drive an unprecedented surge in vulnerability discoveries. Anthropic documented an <a href="https://www.anthropic.com/news/disrupting-AI-espionage">AI-directed espionage campaign</a> that targeted roughly 30 organizations and succeeded in a small number of cases. In 2026, Google observed attackers compromise a cloud resource and then use AI agents to plan, build and <a href="https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai">launch a credential-theft campaign in under six hours</a>.
+            <p>Public disclosures of flaws <a href="https://www.ibm.com/think/x-force/ai-vulnerability-discovery">rose nearly sevenfold</a> across four major software ecosystems in the first nine months of 2026 compared with the same period in 2025. The pace was still rising in October 2026, when <a href="https://statescoop.com/ai-is-supercharging-vulnerability-discovery-what-that-means-for-state-local-governments-amid-wave-of-outages/">roughly four times as many CVE records were published</a> as in October 2025. How far attacker capability will eventually rise remains open.</p>
+            <p>Can the teams that keep the internet running defend what they build? <a href="https://cert.europa.eu/blog/ai-vulnerability-discovery-defenders-must-adapt">Each fix still takes work to deliver</a>. The fear for the open internet is that small teams will take useful services offline and users will come to trust <a href="https://www.theatlantic.com/technology/2026/10/the-safe-internet-is-shrinking/689130/">only the handful of providers that can afford to defend them</a>.</p>
+            <p>At the same time, the promise of AI coding is that almost any useful idea can become software. Between agentic coding and free libraries on platforms like GitHub, sophisticated software can be built in hours or even minutes. Even a job that matters to only a few people can be worth automating when the cost of building a first version falls close to zero. How does software deployment change when development is free and attackers are vastly more powerful?</p>
+            <p>We model software adoption, testing, and repair. When fixes keep pace, faster attacks quickly exhaust easy-to-find flaws and lifetime incidents rise much more slowly than attacker capability. Auditors can also use the same AI tools to find flaws before launch—the feared collapse can be averted. Early adopters still face the initial wave, so niche software can get cheaper to build and harder to adopt at the same time.</p>
             <h3>Custom software for an island power grid</h3>
             <p>A small software company helps a remote island run its power grid. Its tested scheduler keeps a diesel generator running as a precaution. A specialized open-source library could help the island run on solar and batteries for longer. Few utilities need such a library, but the fuel savings can be substantial. One island’s solar-and-battery project <a href="https://www.nrel.gov/docs/fy19osti/74747.pdf#page=15">saved roughly 1.7 million liters of diesel a year</a>.</p>
             <p>AI makes it cheap to adapt the new library to the island’s equipment. The company still has to decide whether to stick with the tested scheduler or be among the first to trust the new code on a live grid.</p>
@@ -73,11 +74,11 @@
             <div class="wrap capability-control">
               <label for="attacker-capability">Attacker capability <output id="capability-value" for="attacker-capability">5×</output></label>
               <div class="capability-rail">
-                <input id="attacker-capability" type="range" min="1" max="20" step="0.1" value="5" aria-describedby="capability-note">
-                <div class="capability-ticks" aria-hidden="true"><span>1×</span><span class="capability-cutoff">4× launch cutoff</span><span>20×</span></div>
+                <input id="attacker-capability" type="range" min="0" max="200" step="1" value="70" aria-valuetext="5 times baseline" aria-describedby="capability-note">
+                <div class="capability-ticks" aria-hidden="true"><span>1×</span><span class="capability-cutoff">4× launch cutoff</span><span>100×</span></div>
               </div>
               <p class="capability-help">Move the slider to see how the charts change.</p>
-              <p id="capability-note" class="visually-hidden">Changes every chart. The first-mover example stalls at 4×.</p>
+              <p id="capability-note" class="visually-hidden">Changes all the comparison charts. The scale runs from 1× to 100× in equal proportional steps. The first-mover example stalls at 4×.</p>
             </div>
           </div>
           <div class="experiment-content">
@@ -87,7 +88,7 @@
                 <p>At launch, the company’s incident rate is <strong id="switching-ratio" class="switching-ratio">21× as high</strong> as with its tested scheduler. Long-term incidents grow more slowly than attacker capability when fixes are prompt. At this setting, the new library sees <strong id="switching-total" class="switching-ratio">1.82× as many incidents</strong> over about ten years as it would at 1×. The initial wave still falls on early adopters.</p>
               </div>
               <figure class="chart reveal" aria-labelledby="wave-title">
-                <figcaption><h3 id="wave-title">The incident wave</h3><p>Coral shading shows extra incidents.</p></figcaption>
+                <figcaption><h3 id="wave-title">The incident wave</h3><p>Coral shading shows extra incidents. The vertical scale expands above 20×.</p></figcaption>
                 <div class="controls">
                   <label class="check"><input type="checkbox" id="lag"> Add a 43-day patch delay</label>
                 </div>
@@ -364,7 +365,7 @@
                   <tr role="row">
                     <th scope="row" role="rowheader">Flaws thin out quickly as code is hardened</th>
                     <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it holds</span>Each round of hardening cuts a fixed share of remaining risk on the exponential frontier. Risk falls back after a one-time wave. Sustained growth can leave a plateau.</td>
-                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it fails</span>With a long tail of deep flaws, losses grow as a power of capability. With sustained exponential growth, incident risk keeps rising. <span class="futures-proposition">(Propositions 1 and 10)</span></td>
+                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it fails</span>With a long tail of deep flaws, losses grow as a power of capability. With sustained exponential growth, incident risk keeps rising. <span class="futures-proposition">(Proposition 1; <a href="electronic-companion.pdf?v=39#page=29">Appendix J</a>)</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -375,7 +376,7 @@
                 <li><strong>AI could write safer code faster than attackers improve.</strong> The novelty tax rises only if attacker gains outpace improvements in the safety of new code. Veracode found little progress in its early tests and <a href="https://www.veracode.com/press-release/veracode-finds-first-meaningful-gain-in-ai-code-security-since-2025-as-average-pass-rate-hits-62/">some improvement by October 2026</a>. Whether safety is improving faster than attack capability remains open.</li>
                 <li><strong>Automated testing and repair could make the audit bill small.</strong> Gains in finding flaws matter more when fixing them gets cheaper too.</li>
                 <li><strong>Pooled or public funding could spread the bill.</strong> A valuable niche component could launch when users’ combined gains cover testing.</li>
-                <li><strong>Shared learning could make small trials more productive.</strong> Shared fuzzing and coordinated disclosure can spread fixes from a small deployment to everyone using the component.</li>
+                <li><strong>Searching the code itself could make small trials enough.</strong> Shared fuzzing can keep the search running at full speed even when only a few people use the component.</li>
               </ul>
             </details>
             <details>
@@ -403,8 +404,8 @@
     <footer class="wrap footer">
       <div>
         <strong>AIpocalypse Now?</strong>
-        <p><a href="working-paper.pdf">Read the working paper (PDF)</a></p>
-        <p><b>Suggested citation</b><br>Flanders, Sam. 2026. <cite>Apocalypse Averted, Paradise Deferred: Software Adoption When AI Accelerates Vulnerability Discovery</cite>. Working paper, revision 35, December 5.</p>
+        <p><a href="working-paper.pdf?v=39">Read the working paper (PDF)</a> · <a href="electronic-companion.pdf?v=39">Electronic companion (PDF)</a></p>
+        <p><b>Suggested citation</b><br>Flanders, Sam. 2026. <cite>AIpocalypse Now? Software Adoption When AI Accelerates Vulnerability Discovery</cite>. Working paper, revision 39, December 6.</p>
         <p>Concept illustrations generated with AI.</p>
       </div>
       <a href="../#research">Back to research ↗</a>
