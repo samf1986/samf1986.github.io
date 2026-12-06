@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://samf1986.github.io/who-goes-first/banner.webp?v=6">
   <meta property="og:url" content="https://samf1986.github.io/who-goes-first/">
   <link rel="icon" href="../academic-assets/favicon.png">
-  <link rel="stylesheet" href="style.css?v=45">
-  <script defer src="charts.js?v=29"></script>
+  <link rel="stylesheet" href="style.css?v=46">
+  <script defer src="charts.js?v=30"></script>
   <script defer src="welfare.js?v=16"></script>
   <script defer src="futures.js?v=2"></script>
 </head>
@@ -190,7 +190,8 @@
                 <figure class="chart" aria-labelledby="stack-launch-title">
                   <figcaption><h3 id="stack-launch-title">Launching without an audit</h3><p>The vertical mark shows the benefit. The stack pays off when launch risk stays below it.</p></figcaption>
                   <div class="stack-diagram" aria-hidden="true"><span>Scheduler</span><span class="stack-connection">Connection</span><span>Battery library</span></div>
-                  <div class="legend" aria-hidden="true"><span class="pilot-key">Libraries</span><span class="accent-key">Connection</span></div>
+                  <div class="legend" aria-hidden="true"><span class="pilot-key">Libraries</span><span class="accent-key">Connection</span><span class="benefit-key">Benefit</span></div>
+                  <div class="stack-axis" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span></div>
                   <dl class="stack-bars">
                     <div data-stack="shared">
                       <dt>Shared connection</dt>
@@ -208,7 +209,7 @@
                     </div>
                   </dl>
                   <p class="readout" id="stack-result" aria-live="polite"></p>
-                  <p class="note">Illustrative launch risk and benefits in the same units. Both options use the same libraries.</p>
+                  <p class="note">Risk and benefit use the same units. An arrow marks risk above 3. Both options use the same libraries.</p>
                 </figure>
                 <div>
                   <p class="readout" id="stack-audit-result">As attacker capability rises, extra exposure adds less to the audit bill. Code that is harder to investigate and repair adds more.</p>

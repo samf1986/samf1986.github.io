@@ -8,6 +8,7 @@ const maxCapability = 10 ** (Number(capabilityControl.max) / stepsPerDecade);
 const rollout = el("lag");
 const canvas = el("wave-chart");
 const launchCanvas = el("launch-chart");
+const launchExposureLimit = el("launch-exposure-limit");
 const auditCanvas = el("audit-chart");
 const auditRows = document.querySelectorAll("[data-audit-program]");
 const stackRows = document.querySelectorAll("[data-stack]");
@@ -356,18 +357,23 @@ function drawStackTradeoffs() {
   const sharedConnectionRisk = freshConnectionRisk / (1 + 2 * capability);
   const sharedBenefit = 1;
   const customBenefit = 2;
-  const riskScale = 0.4 * capabilityPlotScale(capability) + 0.2;
+  // Keep the decision thresholds visible even when custom launch risk is very high.
+  const riskScale = 3;
   const riskWidth = (risk) => (100 * risk / riskScale) + "%";
 
   for (const row of stackRows) {
     const shared = row.dataset.stack === "shared";
     const connectionRisk = shared ? sharedConnectionRisk : freshConnectionRisk;
     const benefit = shared ? sharedBenefit : customBenefit;
+    const risk = librariesRisk + connectionRisk;
+    const exceedsScale = risk > riskScale;
+    const track = row.querySelector(".stack-track");
     row.querySelector(".libraries-risk").style.width = riskWidth(librariesRisk);
-    row.querySelector(".connection-risk").style.width = riskWidth(connectionRisk);
-    row.querySelector(".stack-track").style.setProperty("--benefit-position", riskWidth(benefit));
+    row.querySelector(".connection-risk").style.width = riskWidth(Math.min(connectionRisk, riskScale - librariesRisk));
+    track.style.setProperty("--benefit-position", riskWidth(benefit));
+    track.classList.toggle("extends-beyond-scale", exceedsScale);
     row.querySelector("output").textContent =
-      "Risk " + (librariesRisk + connectionRisk).toFixed(2) + " · Benefit " + benefit.toFixed(2);
+      "Risk " + risk.toFixed(2) + " · Benefit " + benefit.toFixed(2) + (exceedsScale ? " · Risk extends past scale" : "");
   }
 
   const customPaysMore = customBenefit - freshConnectionRisk > sharedBenefit - sharedConnectionRisk;
@@ -393,7 +399,9 @@ function updateCapabilityCharts() {
   el("capability-value").textContent = capability + "×";
   capabilityControl.setAttribute("aria-valuetext", capability + " times baseline");
   drawWave();
-  el("launch-exposure-limit").textContent = Number((100 / capability).toFixed(1)) + "%";
+  if (launchExposureLimit) {
+    launchExposureLimit.textContent = Number((100 / capability).toFixed(1)) + "%";
+  }
   drawLaunch();
   drawAuditCost();
   drawAuditCurve();
