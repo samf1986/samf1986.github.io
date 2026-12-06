@@ -131,7 +131,6 @@ output { color: var(--purple); font-variant-numeric: tabular-nums; }
 .wave-legend .muted-key::before, .wave-legend .accent-key::before { height: .45rem; }
 .wave-legend .muted-key::before { background: rgb(91 70 139 / 16%); }
 .wave-legend .accent-key::before { background: rgb(224 112 80 / 32%); }
-.legend .mature-key::before { color: #226052; }
 .legend .pilot-key::before { color: var(--purple); }
 .audit-program-details { margin-top: .8rem; }
 .audit-program-details > p { margin-inline-end: 0; }

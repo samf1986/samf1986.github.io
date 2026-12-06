@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://samf1986.github.io/who-goes-first/banner.webp?v=6">
   <meta property="og:url" content="https://samf1986.github.io/who-goes-first/">
   <link rel="icon" href="../academic-assets/favicon.png">
-  <link rel="stylesheet" href="style.css?v=39">
-  <script defer src="charts.js?v=26"></script>
+  <link rel="stylesheet" href="style.css?v=40">
+  <script defer src="charts.js?v=27"></script>
   <script defer src="welfare.js?v=15"></script>
   <script defer src="futures.js"></script>
 </head>
@@ -91,8 +91,8 @@
                 <div class="controls">
                   <label class="check"><input type="checkbox" id="lag"> Add a 43-day patch delay</label>
                 </div>
-                <div class="legend wave-legend"><span class="muted-key">Baseline</span><span class="accent-key">Extra incidents</span><span class="mature-key">Tested scheduler today</span></div>
-                <canvas id="wave-chart" role="img" aria-label="Incident rates over time on a fixed scale. The shaded area shows extra expected incidents. The green reference line shows the tested scheduler’s rate today." aria-describedby="wave-result"></canvas>
+                <div class="legend wave-legend"><span class="muted-key">Baseline</span><span class="accent-key">Extra incidents</span></div>
+                <canvas id="wave-chart" role="img" aria-label="Incident rates over time at the selected capability and at baseline. Coral shading shows extra expected incidents." aria-describedby="wave-result"></canvas>
                 <p class="readout" id="wave-result" aria-live="polite"></p>
               </figure>
               <div class="section-details">

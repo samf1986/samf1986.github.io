@@ -56,14 +56,12 @@ function drawWave() {
   // Hold the testing record fixed as capability changes (Revision 33, Section 6).
   const testingRecord = 4;
   const riskRatio = 1 + capability * testingRecord;
-  const matureRate = capability / riskRatio;
   const hazard = (initialRate, t) => initialRate / (1 + repairRate * initialRate * Math.max(0, t - delay));
   const total = (a) => a * delay + Math.log1p(repairRate * a * (1 - delay)) / repairRate;
   const totalRatio = (total(capability) / total(1)).toFixed(2) + "×";
   el("switching-ratio").textContent = Number(riskRatio.toFixed(1)) + "× as high";
   el("switching-total").textContent = totalRatio + " as many incidents";
-  el("wave-result").textContent = "New at launch " + capability +
-    "× · Tested scheduler today " + matureRate.toFixed(2) + "× · Ten-year total " + totalRatio;
+  el("wave-result").textContent = "New at launch " + capability + "× · Ten-year total " + totalRatio;
 
   const plot = fitCanvas(canvas);
   if (!plot) return;
@@ -131,21 +129,6 @@ function drawWave() {
     trace(points);
     ctx.stroke();
   }
-
-  const matureY = y(matureRate);
-  ctx.setLineDash([]);
-  ctx.beginPath();
-  ctx.moveTo(left, matureY);
-  ctx.lineTo(right, matureY);
-  ctx.strokeStyle = "#226052";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  const matureLabel = "Tested scheduler today · " + matureRate.toFixed(2);
-  ctx.strokeStyle = "#fffdfa";
-  ctx.lineWidth = 3;
-  ctx.fillStyle = "#226052";
-  ctx.strokeText(matureLabel, left + 8, matureY - 9);
-  ctx.fillText(matureLabel, left + 8, matureY - 9);
 }
 
 // Proposition 8 under incident-driven learning, applied to a 25% public launch target.
