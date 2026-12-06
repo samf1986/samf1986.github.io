@@ -6,7 +6,6 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const maxCapability = Number(capabilityControl.max);
 const rollout = el("lag");
 const canvas = el("wave-chart");
-const launchCanvas = el("launch-chart");
 const auditCanvas = el("audit-chart");
 const auditRows = document.querySelectorAll("[data-audit-program]");
 const stackRows = document.querySelectorAll("[data-stack]");
@@ -282,169 +281,6 @@ function drawAuditCurve() {
   ctx.fill();
 }
 
-function launchPath(capability, steps, users = 0) {
-  // With uniformly distributed benefits, users adopt when their benefit exceeds 1 / stock.
-  const adoptionShare = (stock) => {
-    const share = Math.min(1, Math.max(0, (launchCutoff - 1 / stock) / (launchCutoff - lowestBenefit)));
-    // The crowd samples benefits at the midpoints of equal-width bins.
-    return users ? Math.ceil(share * users - 0.5) / users : share;
-  };
-
-  // Incident-driven learning adds to the security stock in proportion to adoption.
-  const dt = 1 / steps;
-  let stock = 1 / capability;
-  const shares = [adoptionShare(stock)];
-  for (let step = 0; step < steps; step++) {
-    const midpointStock = stock + adoptionShare(stock) * dt / 2;
-    stock += adoptionShare(midpointStock) * dt;
-    shares.push(adoptionShare(stock));
-  }
-  return shares;
-}
-
-function setupAdoptionCrowd() {
-  const grid = el("crowd-grid");
-  const button = el("crowd-play");
-  const timeline = el("crowd-progress");
-  const result = el("crowd-result");
-  const status = el("crowd-status");
-  const count = 100;
-  const duration = 3600;
-  const steps = 240;
-  const dots = Array.from({ length: count }, () => document.createElement("span"));
-  grid.append(...dots);
-  let selectedCapability;
-  let path;
-  let activeCount = 0;
-  let progress = 0;
-  let startedAt = 0;
-  let frame = 0;
-  let playing = false;
-
-  function drawCrowd(time) {
-    if (timeline.value !== time) timeline.value = time;
-    const adopters = Math.round(count * path[Math.round(time * steps)]);
-    const firstChanged = Math.min(adopters, activeCount);
-    const lastChanged = Math.max(adopters, activeCount);
-    for (let index = firstChanged; index < lastChanged; index++) {
-      dots[index].classList.toggle("adopted", index < adopters);
-    }
-    activeCount = adopters;
-    let text = "Everyone waits.";
-    if (adopters > 0) {
-      const when = time === 0 ? " adopt at release." : time === 1 ? " have adopted by the end." : " have adopted so far.";
-      text = adopters + " of 100 users" + when;
-    }
-    if (result.textContent !== text) result.textContent = text;
-  }
-
-  function setButton(label) {
-    button.children[0].textContent = playing ? "Ⅱ" : "▶";
-    button.children[1].textContent = label;
-    button.setAttribute("aria-label", label === "Play adoption" ? "Play adoption timeline" : label);
-  }
-
-  function stop(label) {
-    playing = false;
-    cancelAnimationFrame(frame);
-    setButton(label);
-  }
-
-  function resetCrowd() {
-    const capability = Number(capabilityControl.value);
-    if (capability === selectedCapability) return;
-    selectedCapability = capability;
-    stop("Play adoption");
-    progress = 0;
-    path = launchPath(capability, steps, count);
-    status.textContent = "";
-    drawCrowd(progress);
-  }
-
-  function advance(now) {
-    progress = Math.min(1, (now - startedAt) / duration);
-    const time = reducedMotion.matches ? Math.floor(progress * 4) / 4 : progress;
-    drawCrowd(time);
-    if (progress >= 1) {
-      stop("Replay adoption");
-      status.textContent = "Adoption playback complete. " + result.textContent;
-    } else {
-      frame = requestAnimationFrame(advance);
-    }
-  }
-
-  button.addEventListener("click", () => {
-    if (playing) {
-      stop("Resume adoption");
-      status.textContent = "Adoption playback paused. " + result.textContent;
-      return;
-    }
-    if (progress >= 1) {
-      progress = 0;
-      drawCrowd(progress);
-    }
-    playing = true;
-    setButton("Pause adoption");
-    status.textContent = "Playing the adoption timeline.";
-    startedAt = performance.now() - progress * duration;
-    frame = requestAnimationFrame(advance);
-  });
-  capabilityControl.addEventListener("input", resetCrowd);
-  resetCrowd();
-}
-
-function drawLaunch() {
-  const capability = Number(capabilityControl.value);
-  const steps = 240;
-  const shares = launchPath(capability, steps);
-  const percent = (share) => Math.round(100 * share) + "%";
-  el("launch-exposure-limit").textContent = Number((100 / capability).toFixed(1)) + "%";
-  let result = percent(shares[0]) + " adopt at release. As their use leads to fixes, adoption reaches " +
-    percent(shares[steps]) + " by the end of the period.";
-  if (shares[0] === 1) result = "All potential users adopt at release.";
-  if (shares[0] === 0) result = "Launch stalls. Nobody goes first, so no repairs from use make it safer to adopt.";
-  el("launch-result").textContent = result;
-
-  const plot = fitCanvas(launchCanvas);
-  if (!plot) return;
-  const { ctx, width, height } = plot;
-  const left = 41;
-  const right = width - 12;
-  const top = 24;
-  const bottom = height - 34;
-  const x = (step) => left + (right - left) * step / steps;
-  const y = (share) => bottom - (bottom - top) * share;
-  ctx.font = '11px "Segoe UI", system-ui, sans-serif';
-  ctx.fillStyle = "#655b6e";
-  ctx.fillText("Share using the library", left, 13);
-  for (const share of [0, 0.5, 1]) {
-    ctx.strokeStyle = "#e3dce6";
-    ctx.beginPath();
-    ctx.moveTo(left, y(share));
-    ctx.lineTo(right, y(share));
-    ctx.stroke();
-    ctx.fillText(percent(share), 4, y(share) + 4);
-  }
-  ctx.fillText("Release", left, bottom + 19);
-  ctx.textAlign = "right";
-  ctx.fillText("Later", right, bottom + 19);
-
-  for (const [path, color, dash] of [
-    [launchPath(1, steps), "#8f809e", []],
-    [launchPath(2, steps), "#857594", [5, 4]],
-    [launchPath(3, steps), "#716281", [1, 3]],
-    [shares, "#a63d2b", []],
-  ]) {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = path === shares ? 2.5 : 1.5;
-    ctx.setLineDash(dash);
-    ctx.beginPath();
-    ctx.moveTo(x(0), y(path[0]));
-    for (let step = 1; step <= steps; step++) ctx.lineTo(x(step), y(path[step]));
-    ctx.stroke();
-  }
-}
-
 function drawStackTradeoffs() {
   const capability = Number(capabilityControl.value);
   // Illustrative applications of Proposition 5 with identical component hazards.
@@ -490,7 +326,7 @@ function updateCapabilityCharts() {
   el("capability-value").textContent = capability + "×";
   capabilityControl.setAttribute("aria-valuetext", capability + " times baseline");
   drawWave();
-  drawLaunch();
+  el("launch-exposure-limit").textContent = Number((100 / capability).toFixed(1)) + "%";
   drawAuditCost();
   drawAuditCurve();
   drawStackTradeoffs();
@@ -498,9 +334,7 @@ function updateCapabilityCharts() {
 
 capabilityControl.addEventListener("input", updateCapabilityCharts);
 rollout.addEventListener("change", drawWave);
-setupAdoptionCrowd();
 new ResizeObserver(drawWave).observe(canvas);
-new ResizeObserver(drawLaunch).observe(launchCanvas);
 new ResizeObserver(drawAuditCurve).observe(auditCanvas);
 updateCapabilityCharts();
 

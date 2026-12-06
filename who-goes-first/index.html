@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://samf1986.github.io/who-goes-first/banner.webp?v=6">
   <meta property="og:url" content="https://samf1986.github.io/who-goes-first/">
   <link rel="icon" href="../academic-assets/favicon.png">
-  <link rel="stylesheet" href="style.css?v=38">
-  <script defer src="charts.js?v=25"></script>
+  <link rel="stylesheet" href="style.css?v=39">
+  <script defer src="charts.js?v=26"></script>
   <script defer src="welfare.js?v=15"></script>
   <script defer src="futures.js"></script>
 </head>
@@ -115,28 +115,9 @@
               <div class="section-copy reveal">
                 <p class="eyebrow">Software trying to launch</p>
                 <h2>Who goes first?</h2>
-                <p>Companies with the most fuel to save go first. Their use leads to fixes that make the library safer for others. Faster attacks shrink that first group and slow adoption. Above the <strong>launch cutoff</strong>, everyone waits and adoption stalls.</p>
+                <p>Companies with the most fuel to save go first. Their use leads to fixes that make the library safer for others. Faster attacks shrink that first group and slow adoption. In this example, <strong>4× attacker capability is the launch cutoff</strong>. From that point on, nobody goes first without a sponsor.</p>
                 <p>This is a <strong>tax on novelty</strong>. For the same user benefits, the most untested exposure a release can carry and still launch without a sponsor is <strong id="launch-exposure-limit">20%</strong> of the 1× limit. Tools with a smaller attack surface can still find pioneers.</p>
               </div>
-              <figure class="chart reveal" aria-labelledby="launch-title">
-                <figcaption><h3 id="launch-title">Will the library spread?</h3><p>Adoption at the selected attacker capability, alongside three reference paths.</p></figcaption>
-                <div class="adoption-crowd">
-                  <div class="crowd-heading"><h4>100 potential users</h4><button type="button" class="play-control" id="crowd-play" aria-label="Play adoption timeline"><span aria-hidden="true">▶</span> <span>Play adoption</span></button></div>
-                  <div id="crowd-grid" class="crowd-grid" aria-hidden="true"></div>
-                  <div class="crowd-timeline">
-                    <span aria-hidden="true">Release</span>
-                    <progress id="crowd-progress" aria-label="Adoption timeline progress" value="0" max="1"></progress>
-                    <span aria-hidden="true">Later</span>
-                  </div>
-                  <p id="crowd-result" class="crowd-result"></p>
-                  <p id="crowd-status" class="visually-hidden" aria-live="polite"></p>
-                  <p class="note">The users with most to gain are shown first. Below 4×, pioneers join and help generate fixes.</p>
-                </div>
-                <div class="legend launch-legend" aria-hidden="true"><span class="accent-key">Selected capability</span><span class="launch-one-key">1×</span><span class="launch-two-key">2×</span><span class="launch-three-key">3×</span></div>
-                <canvas id="launch-chart" role="img" aria-label="Share of potential users who adopt over time at the selected capability, with reference paths at 1×, 2× and 3×" aria-describedby="launch-result"></canvas>
-                <p class="readout" id="launch-result" aria-live="polite"></p>
-                <p class="note">In this example, everyone knows about the release, users value it differently, and repairs come from use. Without a sponsor, adoption stalls at 4× capability.</p>
-              </figure>
               <div class="section-details">
                 <details>
                   <summary>Would a tiny group of pioneers help?</summary>

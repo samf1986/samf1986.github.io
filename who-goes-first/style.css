@@ -97,12 +97,10 @@ h1 small { display: block; max-width: 36ch; margin: clamp(.45rem, 1.5vw, 1rem) a
 .capability-ticks { position: relative; display: flex; justify-content: space-between; margin-inline: .5rem; font-size: .66rem; line-height: 1.35; color: var(--muted); }
 .capability-cutoff { position: absolute; left: 15.79%; color: var(--accent); font-weight: 750; white-space: nowrap; }
 .capability-cutoff::before { content: ""; width: 1px; height: .25rem; background: currentColor; position: absolute; bottom: 100%; left: 0; }
-.play-control { min-height: 2.15rem; padding: .2rem .6rem; border: 1px solid var(--purple); border-radius: .4rem; background: var(--purple); color: white; font-size: .77rem; font-weight: 750; white-space: nowrap; cursor: pointer; }
-.play-control:hover { background: #493670; }
 .capability-help { display: none; }
 .section { padding-block: clamp(2.2rem, 4.8vw, 4rem); display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); gap: clamp(2rem, 7vw, 6rem); align-items: start; }
 .chart-section { grid-template-areas: "copy chart" "details chart"; grid-template-rows: auto 1fr; row-gap: 1rem; }
-#launch { grid-template-areas: "illustration illustration" "copy chart" "details chart"; grid-template-rows: auto auto 1fr; }
+#launch { grid-template-areas: "illustration illustration" "copy details"; grid-template-rows: auto; }
 #launch > .experiment-illustration { grid-area: illustration; margin-bottom: .5rem; }
 .chart-section > .section-copy { grid-area: copy; }
 .chart-section > .chart { grid-area: chart; }
@@ -135,21 +133,6 @@ output { color: var(--purple); font-variant-numeric: tabular-nums; }
 .wave-legend .accent-key::before { background: rgb(224 112 80 / 32%); }
 .legend .mature-key::before { color: #226052; }
 .legend .pilot-key::before { color: var(--purple); }
-.launch-legend span:not(.accent-key)::before { color: #716281; }
-.launch-legend .launch-two-key::before { border-top-style: dashed; }
-.launch-legend .launch-three-key::before { border-top-style: dotted; }
-.adoption-crowd { padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; background: #f9f5fb; }
-.crowd-heading { display: flex; align-items: center; justify-content: space-between; gap: .4rem .75rem; flex-wrap: wrap; }
-.crowd-heading h4 { margin: 0; font-size: .95rem; }
-.crowd-grid { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: clamp(.2rem, .55vw, .4rem); margin-top: .65rem; }
-.crowd-grid span { width: 100%; aspect-ratio: 1; max-width: .9rem; justify-self: center; border: 1px solid #b6a8c1; border-radius: 50%; background: #e8e0ec; transition: background-color 150ms ease, border-color 150ms ease; }
-.crowd-grid .adopted { border-color: var(--purple); background: var(--purple); }
-.crowd-timeline { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .5rem; margin-top: .55rem; color: var(--muted); font-size: .72rem; }
-.crowd-timeline progress { grid-column: 2; display: block; width: 100%; height: .4rem; appearance: none; border: 0; border-radius: 1rem; background: var(--line); color: var(--purple); }
-.crowd-timeline progress::-webkit-progress-bar { border-radius: 1rem; background: var(--line); }
-.crowd-timeline progress::-webkit-progress-value { border-radius: 1rem; background: var(--purple); }
-.crowd-timeline progress::-moz-progress-bar { border-radius: 1rem; background: var(--purple); }
-.crowd-result { margin: .55rem 0 0; font-size: .86rem; font-weight: 750; }
 .audit-program-details { margin-top: .8rem; }
 .audit-program-details > p { margin-inline-end: 0; }
 .audit-options { display: grid; gap: .35rem; margin: .5rem 0 .4rem; }
@@ -302,7 +285,7 @@ canvas { display: block; width: 100%; height: 225px; margin-block: .55rem; }
   .futures { grid-template-areas: "copy" "explorer" "details" "guidance"; gap: 1.1rem; }
   .evidence { position: static; }
   .chart-section { grid-template-areas: "copy" "chart" "details"; grid-template-rows: auto; gap: 1rem; }
-  #launch { grid-template-areas: "illustration" "copy" "chart" "details"; grid-template-rows: auto; }
+  #launch { grid-template-areas: "illustration" "copy" "details"; }
   .section-copy { max-width: 680px; }
   .stack-figures { grid-template-columns: minmax(0, 1fr); }
   .shelf-grid { grid-template-columns: repeat(25, minmax(0, 1fr)); }
