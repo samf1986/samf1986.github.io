@@ -103,7 +103,7 @@ h1 small { display: block; max-width: 36ch; margin: clamp(.45rem, 1.5vw, 1rem) a
 .capability-help { display: none; }
 .section { padding-block: clamp(2.2rem, 4.8vw, 4rem); display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); gap: clamp(2rem, 7vw, 6rem); align-items: start; }
 .chart-section { grid-template-areas: "copy chart" "details chart"; grid-template-rows: auto 1fr; row-gap: 1rem; }
-#launch { grid-template-areas: "illustration illustration" "copy details"; grid-template-rows: auto; }
+#launch { grid-template-areas: "illustration illustration" "copy chart" "details chart"; grid-template-rows: auto auto 1fr; }
 #launch > .experiment-illustration { grid-area: illustration; margin-bottom: .5rem; }
 .chart-section > .section-copy { grid-area: copy; }
 .chart-section > .chart { grid-area: chart; }
@@ -135,6 +135,9 @@ output { color: var(--purple); font-variant-numeric: tabular-nums; }
 .wave-legend .muted-key::before { background: rgb(91 70 139 / 16%); }
 .wave-legend .accent-key::before { background: rgb(224 112 80 / 32%); }
 .legend .pilot-key::before { color: var(--purple); }
+.launch-legend span:not(.accent-key)::before { color: #716281; }
+.launch-legend .launch-two-key::before { border-top-style: dashed; }
+.launch-legend .launch-three-key::before { border-top-style: dotted; }
 .audit-program-details { margin-top: .8rem; }
 .audit-program-details > p { margin-inline-end: 0; }
 .audit-options { display: grid; gap: .35rem; margin: .5rem 0 .4rem; }
@@ -287,7 +290,7 @@ canvas { display: block; width: 100%; height: 225px; margin-block: .55rem; }
   .futures { grid-template-areas: "copy" "explorer" "details" "guidance"; gap: 1.1rem; }
   .evidence { position: static; }
   .chart-section { grid-template-areas: "copy" "chart" "details"; grid-template-rows: auto; gap: 1rem; }
-  #launch { grid-template-areas: "illustration" "copy" "details"; }
+  #launch { grid-template-areas: "illustration" "copy" "chart" "details"; grid-template-rows: auto; }
   .section-copy { max-width: 680px; }
   .stack-figures { grid-template-columns: minmax(0, 1fr); }
   .shelf-grid { grid-template-columns: repeat(25, minmax(0, 1fr)); }
