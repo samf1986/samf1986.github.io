@@ -12,10 +12,10 @@
   <meta property="og:image" content="https://samf1986.github.io/who-goes-first/banner.webp?v=6">
   <meta property="og:url" content="https://samf1986.github.io/who-goes-first/">
   <link rel="icon" href="../academic-assets/favicon.png">
-  <link rel="stylesheet" href="style.css?v=43">
+  <link rel="stylesheet" href="style.css?v=44">
   <script defer src="charts.js?v=28"></script>
   <script defer src="welfare.js?v=15"></script>
-  <script defer src="futures.js"></script>
+  <script defer src="futures.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -320,12 +320,26 @@
                 <label class="future-switch"><span>Attacker capability keeps growing</span><input type="checkbox" role="switch" name="growth"></label>
                 <p class="note" id="futures-scope">The explorer assumes risk thins out quickly as code is hardened and better tools lower repair costs. Turning equal tools off represents a widening gap.</p>
               </fieldset>
-              <div class="future-outcome" data-outcome="middle">
-                <div aria-live="polite" aria-atomic="true">
-                  <h4 id="future-outcome-title">The middle ground</h4>
-                  <p id="future-outcome-reason">The wave passes. The launch bill levels off, and the novelty tax still leaves some niche projects unfunded.</p>
-                </div>
-                <a id="future-outcome-link" href="#welfare">See what value is lost</a>
+              <div class="future-outcome" data-outcome="middle" aria-live="polite" aria-atomic="true">
+                <h4 id="future-outcome-title">The middle ground</h4>
+                <dl class="future-paths">
+                  <div>
+                    <dt>The island’s existing scheduler</dt>
+                    <dd>
+                      <span id="future-installed-condition">Fixes reach users promptly</span>
+                      <span class="future-path-arrow" aria-hidden="true">→</span>
+                      <strong id="future-installed-result">The incident wave fades</strong>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>The new solar-and-battery library</dt>
+                    <dd>
+                      <span id="future-release-condition">The library needs paid testing</span>
+                      <span class="future-path-arrow" aria-hidden="true">→</span>
+                      <strong id="future-release-result">It stalls if no one can pay</strong>
+                    </dd>
+                  </div>
+                </dl>
               </div>
             </div>
           </section>

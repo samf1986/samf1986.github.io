@@ -219,12 +219,17 @@ canvas { display: block; width: 100%; height: 225px; margin-block: .55rem; }
 .future-switch input:checked { border-color: var(--purple); background: var(--purple); }
 .future-switch input:checked::before { transform: translateX(1.02rem); background: white; }
 .futures-controls > .note { margin-top: .55rem; }
-.future-outcome { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 1rem 1.25rem; border-left: 4px solid var(--purple); border-radius: .35rem; background: #f3edf6; }
-.future-outcome[data-outcome="apocalypse"] { border-color: var(--accent); background: #fbede4; }
-.future-outcome[data-outcome="near-free"] { border-color: #226052; background: #e7f0ea; }
+.future-outcome { --outcome-accent: var(--purple); padding: 1rem clamp(.75rem, 3vw, 1.25rem); border-left: 4px solid var(--outcome-accent); border-radius: .35rem; background: #f3edf6; }
+.future-outcome[data-outcome="apocalypse"] { --outcome-accent: var(--accent); background: #fbede4; }
+.future-outcome[data-outcome="near-free"] { --outcome-accent: #226052; background: #e7f0ea; }
 .future-outcome h4 { margin: 0; font: 600 clamp(1.35rem, 2.7vw, 1.8rem)/1.15 Georgia, serif; }
-.future-outcome p { margin: .55rem 0; color: #4c4355; }
-.future-outcome a { font-size: .87rem; font-weight: 750; }
+.future-paths { margin: .6rem 0 0; font-size: .86rem; line-height: 1.35; }
+.future-paths > div { padding-top: .55rem; }
+.future-paths > div + div { margin-top: .6rem; border-top: 1px solid rgb(36 29 46 / 18%); }
+.future-paths dt { margin-bottom: .3rem; font-weight: 750; }
+.future-paths dd { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .4rem; margin: 0; color: #4c4355; }
+.future-paths dd > :last-child { padding: .32rem .45rem; border-radius: .25rem; background: rgb(255 255 255 / 66%); color: var(--ink); }
+.future-path-arrow { color: var(--outcome-accent); font-size: 1.1rem; }
 .futures-summary { display: grid; gap: .75rem; margin: 0; }
 .section-copy > .futures-summary { margin-top: .75rem; }
 .futures-summary > div { padding: .45rem .75rem; border-left: 3px solid var(--accent); background: #fffdfa; }
