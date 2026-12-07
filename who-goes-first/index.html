@@ -42,7 +42,7 @@
             <a href="#wave"><h3>Fast attacks can be self-limiting</h3><p>Faster attacks more quickly exhaust low-hanging vulnerabilities and breaches quickly slow.</p></a>
             <a href="#launch"><h3>A tax on novelty</h3><p>Faster attacks raise the cost of early adoption. Eventually, no one adopts new software without costly testing.</p></a>
             <a href="#assurance"><h3>A ceiling on testing costs</h3><p>When auditors have the same AI tools as attackers the audit bill never rises above a ceiling no matter how fast attacks become.</p></a>
-            <a href="#welfare"><h3>Niche tools are lost</h3><p>Only widely used software can attract costly testing under accelerated attacks. Valuable niche software goes unadopted.</p></a>
+            <a href="#welfare"><h3>Niche tools are lost</h3><p>Only widely used software can attract costly testing under accelerated attacks. Valuable niche software goes unadopted while general use software is barely affected.</p></a>
           </div>
         </section>
         <section id="story" class="wrap story" aria-labelledby="story-title">
@@ -99,7 +99,7 @@
               <div class="section-details">
                 <details>
                   <summary>What if fixes take time to reach users?</summary>
-                  <p>A flaw can be known and even patched while users are still exposed. In the model, a fixed delay in getting fixes to users leaves a window during which faster discovery drives losses up in proportion to capability. A limit on how many fixes maintainers can ship can have a similar effect.</p>
+                  <p>Faster discovery pushes vendors to patch sooner, but not fast enough on its own. Losses stay contained only if AI also makes patching quickly and safely cheaper.</p>
                 </details>
                 <details>
                   <summary>What if capability keeps rising?</summary>
@@ -127,6 +127,10 @@
                 <p class="note">In this example, everyone knows about the release, users value it differently, and repairs come from use.</p>
               </figure>
               <div class="section-details">
+                <details>
+                  <summary>What about the developer's own debugging?</summary>
+                  <p>This moves the launch cutoff a little, but a quick pass is far too small to replace a real audit, so the stall almost always remains.</p>
+                </details>
                 <details>
                   <summary>Would a tiny group of pioneers help?</summary>
                   <p>In the baseline, each installation is worth targeting on its own, so shrinking the group leaves risk per user unchanged. If attackers instead need many targets to justify the work, starting small can help. Background scrutiny by maintainers can also turn a stall into a delay.</p>
@@ -376,8 +380,8 @@
               <ul class="futures-list">
                 <li><strong>AI could write safer code faster than attackers improve.</strong> The novelty tax rises only if attacker gains outpace improvements in the safety of new code. Veracode found little progress in its early tests and <a href="https://www.veracode.com/press-release/veracode-finds-first-meaningful-gain-in-ai-code-security-since-2025-as-average-pass-rate-hits-62/">some improvement by October 2026</a>. Whether safety is improving faster than attack capability remains open.</li>
                 <li><strong>Automated testing and repair could make the audit bill small.</strong> Gains in finding flaws matter more when fixing them gets cheaper too.</li>
-                <li><strong>Pooled or public funding could spread the bill.</strong> A valuable niche component could launch when users’ combined gains cover testing.</li>
-                <li><strong>Searching the code itself could make small trials enough.</strong> Shared fuzzing can keep the search running at full speed even when only a few people use the component.</li>
+                <li><strong>Pooled or public funding could spread the bill.</strong> A valuable niche component could launch when users’ combined gains cover testing. However, funding alone recovers only part of the loss: most of the projects that never launch would be too small to justify testing even if all their value were counted.</li>
+                <li><strong>Audits that don't depend on deployment scale.</strong> If researchers or fuzzing programs examine new code directly, repairs no longer wait for users' incidents, so a small first group is enough.</li>
               </ul>
             </details>
             <details>
