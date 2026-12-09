@@ -35,15 +35,15 @@
 
     if (safer.checked) {
       releaseCondition.textContent = "The library starts with lower risk";
-      releaseResult.textContent = tools.checked ? "Less paid testing needed" : "Less testing needed. Audits can cost more.";
+      releaseResult.textContent = tools.checked ? "Less need for an audit or pilot" : "Less work before launch. Audits can cost more.";
     } else if (!tools.checked) {
-      releaseCondition.textContent = "Defenders fall behind on testing tools";
+      releaseCondition.textContent = "Defenders’ tools fall behind";
       releaseResult.textContent = "A higher bill can stall the launch";
     } else if (!repair.checked) {
-      releaseCondition.textContent = "Testing finds flaws before launch";
+      releaseCondition.textContent = "An audit finds flaws before launch";
       releaseResult.textContent = "Unfixed flaws can delay launch";
     } else {
-      releaseCondition.textContent = "The library needs paid testing";
+      releaseCondition.textContent = "The library needs an audit or a pilot";
       releaseResult.textContent = "It stalls if no one can pay";
     }
   }

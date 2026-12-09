@@ -169,7 +169,7 @@
     }
     const readout = byId("shelf-result");
     const summary = "At " + capability + "×, " + counts.unsponsored + " launch on their own, " +
-      counts.sponsored + " launch with sponsored testing, and " + counts.stalled + " never launch.";
+      counts.sponsored + " launch with a sponsor, and " + counts.stalled + " never launch.";
     if (readout.textContent !== summary) readout.textContent = summary;
   }
 
