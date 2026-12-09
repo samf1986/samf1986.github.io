@@ -64,19 +64,19 @@ function drawCapabilityAxis(ctx, left, right, top, bottom) {
 
 function drawWave() {
   const capability = readCapability();
-  const repairRate = 5;
   // OpenSSL anchor: pre-AI discovery intensity of about 12 over 23 years.
-  const horizonYears = repairRate * 23 / 12;
-  const delay = rollout.checked ? 43 / (365.25 * horizonYears) : 0;
+  const repairRatePerYear = 12 / 23;
+  const horizonYears = 5;
+  const delayYears = rollout.checked ? 43 / 365.25 : 0;
   // Hold the testing record fixed as capability changes (Revision 33, Section 6).
   const testingRecord = 4;
   const riskRatio = 1 + capability * testingRecord;
-  const hazard = (initialRate, t) => initialRate / (1 + repairRate * initialRate * Math.max(0, t - delay));
-  const total = (a) => a * delay + Math.log1p(repairRate * a * (1 - delay)) / repairRate;
+  const hazard = (initialRate, years) => initialRate / (1 + repairRatePerYear * initialRate * Math.max(0, years - delayYears));
+  const total = (a) => a * delayYears + Math.log1p(repairRatePerYear * a * (horizonYears - delayYears)) / repairRatePerYear;
   const totalRatio = (total(capability) / total(1)).toFixed(2) + "×";
   el("switching-ratio").textContent = Number(riskRatio.toFixed(1)) + "× as high";
   el("switching-total").textContent = totalRatio + " as many incidents";
-  el("wave-result").textContent = "New at launch " + capability + "× · Ten-year total " + totalRatio;
+  el("wave-result").textContent = "New at launch " + capability + "× · Five-year total " + totalRatio;
 
   const plot = fitCanvas(canvas);
   if (!plot) return;
@@ -87,7 +87,7 @@ function drawWave() {
   const right = width - 12;
   const top = 24;
   const bottom = height - 34;
-  const x = (t) => left + (right - left) * t;
+  const x = (years) => left + (right - left) * years / horizonYears;
   const y = (value) => bottom - (bottom - top) * value / scale;
   ctx.font = '11px "Segoe UI", system-ui, sans-serif';
   ctx.fillStyle = "#655b6e";
@@ -104,13 +104,14 @@ function drawWave() {
   }
   ctx.fillText("Start", left, bottom + 19);
   ctx.textAlign = "center";
-  ctx.fillText("5 years", x(5 / horizonYears), bottom + 19);
+  ctx.fillText("1 year", x(1), bottom + 19);
+  ctx.fillText("3 years", x(3), bottom + 19);
   ctx.textAlign = "right";
-  ctx.fillText("≈10 years", right, bottom + 19);
+  ctx.fillText(horizonYears + " years", right, bottom + 19);
   ctx.textAlign = "left";
 
   // Sample more densely near launch and keep the patch-delay kink on the curve.
-  const times = [...new Set([delay, ...Array.from({ length: 201 }, (_, step) => (step / 200) ** 2)])]
+  const times = [...new Set([delayYears, ...Array.from({ length: 201 }, (_, step) => horizonYears * (step / 200) ** 2)])]
     .sort((first, second) => first - second);
   const wavePoints = (initialRate) => times.map((t) => [x(t), y(hazard(initialRate, t))]);
   const baselinePoints = wavePoints(1);

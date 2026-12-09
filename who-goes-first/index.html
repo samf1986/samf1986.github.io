@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://samf1986.github.io/who-goes-first/">
   <link rel="icon" href="../academic-assets/favicon.png">
   <link rel="stylesheet" href="style.css?v=47">
-  <script defer src="charts.js?v=30"></script>
+  <script defer src="charts.js?v=31"></script>
   <script defer src="welfare.js?v=16"></script>
   <script defer src="futures.js?v=2"></script>
 </head>
@@ -87,7 +87,7 @@
             <section id="wave" class="wrap section chart-section">
               <div class="section-copy reveal">
                 <h2>The cost of switching</h2>
-                <p>At launch, the company’s incident rate is <strong id="switching-ratio" class="switching-ratio">21× as high</strong> as with its tested scheduler. Long-term incidents grow more slowly than attacker capability when fixes are prompt. At this setting, the new library sees only <strong id="switching-total" class="switching-ratio">1.82× as many incidents</strong> over about ten years as it would at 1×. The upshot is that rising attacker capability makes early adoption very costly but has only a modest cost for mature software.</p>
+                <p>At launch, the company’s incident rate is <strong id="switching-ratio" class="switching-ratio">21× as high</strong> as with its tested scheduler. Cumulative incidents grow more slowly than attacker capability when fixes are prompt. At this setting, the new library sees only <strong id="switching-total" class="switching-ratio">2.06× as many incidents</strong> over the first five years as it would at 1×. The upshot is that rising attacker capability makes early adoption very costly but has only a modest cost for mature software.</p>
               </div>
               <figure class="chart reveal" aria-labelledby="wave-title">
                 <figcaption><h3 id="wave-title">The incident wave</h3><p>Coral shading shows extra incidents. The vertical scale expands above 20×.</p></figcaption>
@@ -95,7 +95,7 @@
                   <label class="check"><input type="checkbox" id="lag"> Add a 43-day patch delay</label>
                 </div>
                 <div class="legend wave-legend"><span class="muted-key">Baseline</span><span class="accent-key">Extra incidents</span></div>
-                <canvas id="wave-chart" role="img" aria-label="Incident rates over time at the selected capability and at baseline. Coral shading shows extra expected incidents." aria-describedby="wave-result"></canvas>
+                <canvas id="wave-chart" role="img" aria-label="Incident rates over the first five years at the selected capability and at baseline. Coral shading shows extra expected incidents." aria-describedby="wave-result"></canvas>
                 <p class="readout" id="wave-result" aria-live="polite"></p>
               </figure>
               <div class="section-details">
