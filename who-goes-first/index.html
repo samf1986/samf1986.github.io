@@ -55,10 +55,11 @@
             <p>Can the teams that keep the internet running defend what they build? <a href="https://cert.europa.eu/blog/ai-vulnerability-discovery-defenders-must-adapt">Each fix still takes work to deliver</a>. The fear for the open internet is that small teams will take useful services offline and users will come to trust <a href="https://www.theatlantic.com/technology/2026/10/the-safe-internet-is-shrinking/689130/">only the handful of providers that can afford to defend them</a>.</p>
             <p>At the same time, the promise of AI coding is that almost any useful idea can become software. Between agentic coding and free libraries on platforms like GitHub, sophisticated software can be built in hours or even minutes. Even a job that matters to only a few people can be worth automating when the cost of building a first version falls close to zero. How does software deployment change when development is free and attackers are vastly more powerful?</p>
             <p>We develop a model of software adoption, repair, and <dfn class="defined-term">audits</dfn> <span class="definition-text">(paid work to find and fix flaws before use)</span>. We find that faster attacks quickly exhaust easy-to-find flaws, so lifetime breaches rise much more slowly than <dfn class="defined-term">attacker capability</dfn> <span class="definition-text">(how quickly attackers can find flaws; defenders use the same capability for audits)</span>, even without an audit. With an audit, defenders can limit the cost of attacks no matter how much they accelerate—the apocalypse doesn't come. However, early adopters of small libraries face the full force of accelerating attacks--the promise of limitless free software is foreclosed. Niche software can get cheaper to build and harder to adopt at the same time.</p>
-            <h3>Custom software for an island power grid</h3>
-            <p>To illustrate the model, consider a simple example: a small software company helps a remote island run its power grid. Its existing scheduler keeps a diesel generator running as a precaution. A specialized open-source library could help the island run on solar and batteries for longer. Few utilities need such a library, but the fuel savings can be substantial. One island’s <a href="https://doi.org/10.2172/1569216">solar-and-battery project</a> <a href="https://www.sma-australia.com.au/energy-topics-large-scale/st-eustatius-100-solar-power-caribbean">saved roughly 1.7 million liters of diesel a year</a>.</p>
-            <p>AI makes it cheap to adapt the new library to the island’s equipment. The company still has to decide whether to stick with the scheduler it already relies on or be among the first to trust the new code on a live grid.</p>
-            <p class="story-takeaway">The economic cost can show up in the tools people never try, even as they have more software to choose from.</p>
+            <h3>Would you try the new maintenance library?</h3>
+            <p>Imagine you run maintenance for a regional utility with dozens of solar sites. At a few sites, crews sort fault logs from a particular mix of older inverters by hand. A small open-source library could turn those logs into maintenance alerts, saving staff time and helping crews catch problems sooner. AI makes it cheap to integrate. Only sites with that mix of equipment would use it.</p>
+            <p>As automatic alerts become routine, new crew members learn to use them without learning where to find or how to read the raw logs. If an attack knocks out the alerts, equipment faults can go unnoticed while the team rebuilds its manual checks. Manual fallbacks <a href="https://news.microsoft.com/source/features/digital-transformation/hackers-hit-norsk-hydro-ransomware-company-responded-transparency/">can be costly and disruptive</a>.</p>
+            <p>Would you be among the first to use the library, pay for an audit, or stick with the tools you already trust? If crews spend hours sorting logs every week, an audit might pay for itself. If the job comes up only occasionally, you might keep the old process.</p>
+            <p class="story-takeaway">A utility can keep its grid running and still miss out on hundreds of small improvements like this.</p>
             <a class="story-link" href="#wave">See how the timing changes <span aria-hidden="true">↓</span></a>
           </div>
           <aside class="evidence" aria-labelledby="evidence-title">
@@ -87,7 +88,7 @@
             <section id="wave" class="wrap section chart-section">
               <div class="section-copy reveal">
                 <h2>The cost of switching</h2>
-                <p>At launch, the company’s incident rate is <strong id="switching-ratio" class="switching-ratio">21× as high</strong> as with its existing scheduler. Cumulative incidents grow more slowly than attacker capability when fixes are prompt. At this setting, the new library sees only <strong id="switching-total" class="switching-ratio">2.06× as many incidents</strong> over the first five years as it would at 1×. The upshot is that rising attacker capability makes early adoption very costly but has only a modest cost for mature software.</p>
+                <p>If the utility goes first, its incident rate at launch is <strong id="switching-ratio" class="switching-ratio">21× as high</strong> as with its existing log tools. Cumulative incidents grow more slowly than attacker capability when fixes are prompt. At this setting, the new library sees only <strong id="switching-total" class="switching-ratio">2.06× as many incidents</strong> over the first five years as it would at 1×. That slower rise over five years is little consolation to the utility deciding whether to face the initial wave.</p>
               </div>
               <figure class="chart reveal" aria-labelledby="wave-title">
                 <figcaption><h3 id="wave-title">The incident wave</h3><p>Coral shading shows extra incidents. The vertical scale expands above 20×.</p></figcaption>
@@ -109,7 +110,7 @@
                 </details>
                 <details>
                   <summary>Model assumptions and sources</summary>
-                  <p>The area under each curve represents total expected incidents. The calendar scale uses the paper’s <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/alexopoulos">OpenSSL vulnerability-lifetime calibration</a>. The existing scheduler starts at one-fifth the rate for new code at 1× capability. The same <a href="https://www.verizon.com/business/resources/T983/reports/2026-dbir-data-breach-investigations-report.pdf#page=17">43-day benchmark for getting fixes to users</a> applies to both curves when delay is enabled.</p>
+                  <p>The area under each curve represents total expected incidents. The calendar scale uses the paper’s <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/alexopoulos">OpenSSL vulnerability-lifetime calibration</a>. The existing log tools start at one-fifth the rate for new code at 1× capability. The same <a href="https://www.verizon.com/business/resources/T983/reports/2026-dbir-data-breach-investigations-report.pdf#page=17">43-day benchmark for getting fixes to users</a> applies to both curves when delay is enabled.</p>
                 </details>
               </div>
             </section>
@@ -118,7 +119,7 @@
               <div class="section-copy reveal">
                 <p class="eyebrow">Software trying to launch</p>
                 <h2>Who goes first?</h2>
-                <p>Companies with the most fuel to save adopt the library first. Their use leads to fixes that make the library safer for others. Faster attacks shrink that first group and slow adoption. In this simplified example, <strong>4× attacker capability is the launch cutoff</strong>. From that point on, nobody goes first on their own.</p>
+                <p>Utilities with the most to gain from better maintenance alerts adopt the library first. Their use leads to fixes that make the library safer for others. Faster attacks shrink that first group and slow adoption. In this simplified example, <strong>4× attacker capability is the launch cutoff</strong>. From that point on, nobody goes first on their own. A utility that would have tried the library at 1× will keep sorting logs by hand if the savings don’t cover an audit.</p>
 
               </div>
               <figure class="chart reveal" aria-labelledby="launch-title">
@@ -135,7 +136,7 @@
                 </details>
                 <details>
                   <summary>Would a tiny group of pioneers help?</summary>
-                  <p>In the baseline, agentic AI makes attacks on individual adopters worthwhile, so no matter how small the set of early adoptors the threat stays the same. If attackers instead need many targets to justify the work, starting small can help.</p>
+                  <p>In the baseline, agentic AI makes attacks on individual adopters worthwhile, so the risk per user stays the same even when only a few utilities go first. If attackers instead need many targets to justify the work, starting small can help.</p>
                 </details>
                 <details>
                   <summary>Why might a less popular tool still matter?</summary>
@@ -148,11 +149,13 @@
                 <div class="section-copy reveal">
                   <p class="eyebrow">Paying for security before launch</p>
                   <h2>What does an audit cost?</h2>
-                  <p>A <dfn class="defined-term">sponsor</dfn> is <span class="definition-text">the party that pays to make the library safe enough for public launch</span>. A supplier serving many remote grids could pay for an audit or run a <dfn class="defined-term">pilot</dfn> <span class="definition-text">(a small rollout on its own grids to learn from incidents and fix flaws)</span>. Island utilities could share the bill if no single island stands to save enough to pay alone.</p>
-                  <p><strong>The audit bill has a ceiling if defenders have the same AI tools as attackers and those tools speed up repairs too. Eventually, further increases in attacker capability don't meaningfully increase the cost of an audit.</strong></p>
+                  <p>A <dfn class="defined-term">sponsor</dfn> is <span class="definition-text">the party that pays to make the library safe enough for public launch</span>. If the alert library saves too little for one utility to pay on its own, several utilities could share the bill. A supplier serving several utilities could pay for an audit or run a <dfn class="defined-term">pilot</dfn> <span class="definition-text">(a small rollout at a few sites to learn from incidents and fix flaws)</span>.</p>
+                  <p>An alert library may not be worth enough to justify a coordinated audit, but what about more critical libraries?</p>
+                  <p>The same utility is now considering a new library for its grid scheduler. It would help decide when to use solar power, draw on batteries, or start backup generators. Better scheduling could cut costs across the utility’s whole fleet, but a breach could be catastrophic. Will this library also be rejected when attack capability is high? </p>
+                  <p><strong>Generally, no. The audit bill has a ceiling since defenders have the same AI tools as attackers and those tools speed up repairs too. As long as the library is valuable enough to its users, an audit will always be effective and never too expensive.</strong></p>
                 </div>
                 <figure class="chart reveal" aria-labelledby="audit-title">
-                  <figcaption><h3 id="audit-title">The audit bill has a ceiling</h3><p>The supplier pays for an audit to fix enough flaws for a quarter of users to adopt at launch.</p></figcaption>
+                  <figcaption><h3 id="audit-title">The audit bill has a ceiling</h3><p>The chart shows what an audit would cost to make the alert library safe enough for a quarter of users to adopt at launch.</p></figcaption>
                   <canvas id="audit-chart" role="img" aria-label="Audit cost to meet the launch target, with a dotted line marking the maximum bill" aria-describedby="audit-curve-result audit-curve-note"></canvas>
                   <p class="readout" id="audit-curve-result" aria-live="polite"></p>
                   <p class="note" id="audit-curve-note">The fixed audit fee kicks in just above 3.25×, when a quarter of users would no longer adopt at launch without an audit. Finding any pioneers is easier. Launch without a sponsor stalls at 4× (orange). The horizontal dotted line shows the cost ceiling.</p>
@@ -179,6 +182,7 @@
                     <summary>What does an audit buy, and who can pay?</summary>
                     <p>An audit that meets a fixed launch target gives users the same starting incident risk at any capability that requires an audit. In this example, that target is 3.25 in the same units as the benefits of adoption. At that risk, the quarter of users with the most to gain are willing to adopt.</p>
                     <p>A sponsor pays the bill and receives only a share of the benefit. Once a flaw is fixed in shared code, other users gain too. A project can therefore be worth launching for users collectively, while no one beneficiary has enough at stake to fund it.</p>
+                    <p>On St. Eustatius, the full <a href="https://doi.org/10.2172/1569216">solar-and-battery project</a> <a href="https://www.sma-australia.com.au/energy-topics-large-scale/st-eustatius-100-solar-power-caribbean">saved roughly 1.7 million liters of diesel a year</a>, illustrating how much can be at stake in when a grid uses backup power.</p>
                   </details>
                   <details>
                     <summary>What determines the cost ceiling?</summary>
@@ -191,11 +195,11 @@
             <section id="complexity" class="wrap stack-section reveal" aria-labelledby="complexity-title">
               <img class="experiment-illustration" src="complexity.webp?v=4" width="1440" height="480" loading="lazy" decoding="async" alt="A simple network sits beside a denser one with several of its connections marked in red.">
               <h2 id="complexity-title">When is a custom stack worth it?</h2>
-              <p class="stack-intro">The island can connect its scheduler and battery library using a configuration other grids already use. A custom connection could make better use of the island’s equipment, but this island would be the first to run that combination on a live grid. At low attacker capability, the benefits of the custom connection outweigh the added security risk, but as capability rises a simpler stack is preferable.</p>
+              <p class="stack-intro">The utility can feed inverter logs into the alert library using a connection other operators already use. A custom connection could handle more of its older equipment, but the utility would be the first to run that combination. At low attacker capability, the benefits of the custom connection outweigh the added security risk, but as capability rises a simpler stack is preferable.</p>
               <div class="stack-figures">
                 <figure class="chart" aria-labelledby="stack-launch-title">
                   <figcaption><h3 id="stack-launch-title">Launching without an audit</h3><p>The vertical mark shows the benefit. The stack pays off when launch risk stays below it.</p></figcaption>
-                  <div class="stack-diagram" aria-hidden="true"><span>Scheduler</span><span class="stack-connection">Connection</span><span>Battery library</span></div>
+                  <div class="stack-diagram" aria-hidden="true"><span>Log reader</span><span class="stack-connection">Connection</span><span>Alert library</span></div>
                   <div class="legend" aria-hidden="true"><span class="pilot-key">Libraries</span><span class="accent-key">Connection</span><span class="benefit-key">Benefit</span></div>
                   <div class="stack-axis" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span></div>
                   <dl class="stack-bars">
@@ -248,7 +252,7 @@
             <section id="welfare" class="wrap stack-section reveal" aria-labelledby="welfare-title">
               <img class="experiment-illustration" src="lost-value.webp?v=5" width="1440" height="480" loading="lazy" decoding="async" alt="A few general-purpose software tools are available, while shelves of specialized tools are marked unavailable.">
               <h2 id="welfare-title">What is lost?</h2>
-              <p class="stack-intro">As attacker capability rises, more projects need someone to pay for an audit or a pilot. Projects with small audiences often can’t cover that bill, even when the software would be valuable to its users. If a large proportion of valuable libraries are niche, rising attacker capability can dramatically undermine the value of software as a whole.</p>
+              <p class="stack-intro">The alert library is one of many small tools a utility could use to read meters, find spare parts, or plan maintenance. As attacker capability rises, more of these tools need an audit or a pilot. Those with small audiences often can’t cover the bill. The loss from any one tool may be modest, but across many useful tools it can be large.</p>
               <figure class="chart project-shelf" id="project-shelf" aria-labelledby="project-shelf-title">
                 <figcaption><h3 id="project-shelf-title">The project shelf</h3><p>400 potential projects, ordered from the smallest audience to the largest. Bigger tiles represent larger audiences.</p></figcaption>
                 <div class="legend shelf-legend" aria-hidden="true"><span class="shelf-unsponsored">Launches on its own</span><span class="shelf-sponsored">Launches with a sponsor</span><span class="shelf-stalled">Never launches</span></div>
@@ -270,7 +274,7 @@
                     <canvas id="welfare-chart" role="img" aria-label="Net value remaining as attacker capability rises" aria-describedby="welfare-curve-readout welfare-limit welfare-cutoff-note"></canvas>
                     <p class="note" id="welfare-curve-readout" aria-live="polite"></p>
                     <p class="note" id="welfare-limit"></p>
-                    <p class="note welfare-cutoff-note" id="welfare-cutoff-note">Orange marks the island example’s 4× cutoff. Projects in this chart have different cutoffs.</p>
+                    <p class="note welfare-cutoff-note" id="welfare-cutoff-note">Orange marks the alert library’s 4× cutoff. Projects in this chart have different cutoffs.</p>
                   </figure>
                   <figure class="chart" aria-labelledby="welfare-loss-title">
                     <figcaption><h3 id="welfare-loss-title">Where the value goes</h3><p>Change from 1× as a share of baseline net value.</p></figcaption>
@@ -332,7 +336,7 @@
                 <h4 id="future-outcome-title">The middle ground</h4>
                 <dl class="future-paths">
                   <div>
-                    <dt>The island’s existing scheduler</dt>
+                    <dt>The utility’s existing log tools</dt>
                     <dd>
                       <span id="future-installed-condition">Fixes reach users promptly</span>
                       <span class="future-path-arrow" aria-hidden="true">→</span>
@@ -340,7 +344,7 @@
                     </dd>
                   </div>
                   <div>
-                    <dt>The new solar-and-battery library</dt>
+                    <dt>The new maintenance-alert library</dt>
                     <dd>
                       <span id="future-release-condition">The library needs an audit or a pilot</span>
                       <span class="future-path-arrow" aria-hidden="true">→</span>
