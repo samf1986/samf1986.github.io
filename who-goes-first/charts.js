@@ -410,6 +410,28 @@ function updateCapabilityCharts() {
 }
 
 capabilityControl.addEventListener("input", updateCapabilityCharts);
+const capabilityBar = capabilityControl.closest(".capability-bar");
+let capabilityInteracted = false;
+const capabilityObserver = "IntersectionObserver" in window ? new IntersectionObserver(([entry], observer) => {
+  if (capabilityInteracted || entry.intersectionRatio < 0.5) return;
+  capabilityBar.classList.add("is-highlighted");
+  observer.disconnect();
+}, { threshold: 0.5 }) : null;
+
+function clearCapabilityHighlight() {
+  capabilityInteracted = true;
+  capabilityBar.classList.remove("is-highlighted");
+  capabilityObserver?.disconnect();
+}
+
+capabilityControl.addEventListener("pointerdown", clearCapabilityHighlight, { once: true });
+capabilityControl.addEventListener("input", clearCapabilityHighlight, { once: true });
+if (capabilityObserver) {
+  capabilityObserver.observe(capabilityBar);
+} else {
+  capabilityBar.classList.add("is-highlighted");
+}
+
 capabilityControl.parentElement.style.setProperty(
   "--launch-cutoff-position", capabilityPosition(launchCutoff) / Number(capabilityControl.max) * 100 + "%",
 );
