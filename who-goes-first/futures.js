@@ -19,7 +19,7 @@
       title.textContent = "Apocalypse: risk grows with capability";
     } else if (safer.checked) {
       outcome.dataset.outcome = "near-free";
-      title.textContent = "Near-free software: trust gets cheap";
+      title.textContent = "Near-free software: hardening gets cheap";
     } else {
       outcome.dataset.outcome = "middle";
       title.textContent = "The middle ground";

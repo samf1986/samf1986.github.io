@@ -12,7 +12,7 @@
   const auditPrice = 0.07;
   const auditFee = 0.02;
   const sponsorValue = 0.1;
-  const deadline = 2;
+  const deadline = 0.25;
   const lifetime = 3;
   // The largest available pilot learns fastest at a given pilot loss.
   const pilotSize = 0.25;

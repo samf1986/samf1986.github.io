@@ -14,8 +14,8 @@
   <link rel="icon" href="../academic-assets/favicon.png">
   <link rel="stylesheet" href="style.css?v=52">
   <script defer src="charts.js?v=32"></script>
-  <script defer src="welfare.js?v=17"></script>
-  <script defer src="futures.js?v=3"></script>
+  <script defer src="welfare.js?v=18"></script>
+  <script defer src="futures.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -371,12 +371,12 @@
                   <tr role="row">
                     <th scope="row" role="rowheader">Defenders have the same tools, and fixing gets cheaper with them</th>
                     <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it holds</span>Audit costs have a ceiling when risk falls quickly and each round of repair gets cheaper as discovery speeds up.</td>
-                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it fails</span>The audit bill keeps rising if each round of repair still carries a fixed cost. <span class="futures-proposition">(Proposition 7(b))</span></td>
+                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it fails</span>The audit bill keeps rising if each round of repair still carries a fixed cost. <span class="futures-proposition">(Proposition 6)</span></td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Risk falls quickly as flaws are fixed</th>
                     <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it holds</span>Each round of repair cuts a fixed share of remaining risk on the exponential frontier. Risk falls back after a one-time wave. Sustained growth can leave a plateau.</td>
-                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it fails</span>With a long tail of deep flaws, losses grow as a power of capability. With sustained exponential growth, incident risk keeps rising. <span class="futures-proposition">(Proposition 1; <a href="electronic-companion.pdf?v=39#page=29">Appendix J</a>)</span></td>
+                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it fails</span>With a long tail of deep flaws, losses grow as a power of capability. With sustained exponential growth, incident risk keeps rising. <span class="futures-proposition">(Proposition 1; <a href="electronic-companion.pdf?v=51#page=39">Appendix J</a>)</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -386,8 +386,8 @@
               <ul class="futures-list">
                 <li><strong>AI could write safer code faster than attackers improve.</strong> The novelty tax rises only if attacker gains outpace improvements in the safety of new code. Veracode found little progress in its early tests and <a href="https://www.veracode.com/press-release/veracode-finds-first-meaningful-gain-in-ai-code-security-since-2025-as-average-pass-rate-hits-62/">some improvement by October 2026</a>. Whether safety is improving faster than attack capability remains open.</li>
                 <li><strong>Automation could lower the audit bill.</strong> Gains in finding flaws matter more when fixing them gets cheaper too.</li>
-                <li><strong>Pooled or public funding could spread the bill.</strong> A valuable niche component could launch when users’ combined gains cover the cost of an audit or pilot. Funding alone recovers only part of the loss. Most projects that never launch would be too small to cover those costs even if all their value were counted.</li>
-                <li><strong>Searching the code directly could make small trials enough.</strong> If researchers or automated tools examine new code directly, repairs no longer wait for users' incidents.</li>
+                <li><strong>Pooled or public funding could spread the bill.</strong> A valuable niche component could launch when users’ combined gains cover the cost of an audit or pilot. At high attacker capability, sponsors launch only about a third of what would be worth making safe if all its value were counted. Cheaper audits are what bring the smallest projects within reach.</li>
+                <li><strong>Searching the code directly could make small trials enough.</strong> If researchers or automated tools examine new code directly, repairs no longer wait for users' incidents. That search still has to be paid for, at roughly the cost of an audit, and it helps new projects only if it starts at release.</li>
               </ul>
             </details>
             <details>
@@ -415,8 +415,8 @@
     <footer class="wrap footer">
       <div>
         <strong>AIpocalypse Now?</strong>
-        <p><a href="working-paper.pdf?v=39">Read the working paper (PDF)</a> · <a href="electronic-companion.pdf?v=39">Electronic companion (PDF)</a></p>
-        <p><b>Suggested citation</b><br>Flanders, Sam. 2026. <cite>AIpocalypse Now? Software Adoption When AI Accelerates Vulnerability Discovery</cite>. Working paper, revision 39, December 6.</p>
+        <p><a href="working-paper.pdf?v=51">Read the working paper (PDF)</a> · <a href="electronic-companion.pdf?v=51">Electronic companion (PDF)</a></p>
+        <p><b>Suggested citation</b><br>Flanders, Sam. 2026. <cite>AIpocalypse Now? Software Adoption When AI Accelerates Vulnerability Discovery</cite>. Working paper, revision 51, December 10.</p>
         <p>Concept illustrations generated with AI.</p>
       </div>
       <a href="../#research">Back to research ↗</a>
