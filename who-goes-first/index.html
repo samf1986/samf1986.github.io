@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://samf1986.github.io/who-goes-first/banner.webp?v=7">
   <meta property="og:url" content="https://samf1986.github.io/who-goes-first/">
   <link rel="icon" href="../academic-assets/favicon.png">
-  <link rel="stylesheet" href="style.css?v=52">
-  <script defer src="charts.js?v=32"></script>
+  <link rel="stylesheet" href="style.css?v=53">
+  <script defer src="charts.js?v=33"></script>
   <script defer src="welfare.js?v=18"></script>
   <script defer src="futures.js?v=4"></script>
 </head>
@@ -171,7 +171,7 @@
                     <p class="note">The vertical mark shows the audit-only ceiling at 100%, including the fixed fee.</p>
                     <p class="readout" id="audit-result" aria-live="polite"></p>
                     <dl class="audit-metrics">
-                      <div><dt>Exposure after audit</dt><dd><strong id="audit-exposure">—</strong> of original exposure <meter id="audit-exposure-meter" min="0" max="1" value="0" aria-hidden="true"></meter></dd></div>
+                      <div><dt id="audit-exposure-label">Starting exposure</dt><dd><strong id="audit-exposure">—</strong> <span id="audit-exposure-detail">of original exposure</span> <meter id="audit-exposure-meter" min="0" max="1" value="0" aria-hidden="true"></meter></dd></div>
                       <div><dt>Exposure at public launch</dt><dd><strong id="launch-exposure">—</strong> of original exposure <meter id="launch-exposure-meter" min="0" max="1" value="0" aria-hidden="true"></meter></dd></div>
                     </dl>
                     <p class="note audit-pilot-note">If the supplier runs a pilot, repairs during the pilot take exposure from the first meter to the second.</p>
@@ -187,7 +187,7 @@
                   <details>
                     <summary>What determines the cost ceiling?</summary>
                     <p>The ceiling assumes that the same gains in productivity extend to repairs. A separate repair cost per unit of security improvement that stays fixed can make the bill keep rising. Continued capability growth can also require more checks and fixes after launch.</p>
-                    <p>The illustration uses the paper’s equal-tools benchmark with repairs driven by use, one pilot size, and fixed charges for starting an audit or pilot. The pilot has up to 0.25 units of model time before launch. The supplier funds the cheapest option that meets the deadline if the launch is worth the cost.</p>
+                    <p>A pilot can save on the audit bill by finding flaws during a small rollout. It only helps if there’s enough time to make the repairs before public launch. The chart shows the cheapest way to reach the launch target. The supplier pays only if its expected gains cover the bill.</p>
                   </details>
                 </div>
               </div>
@@ -297,7 +297,7 @@
                 <summary>Assumptions behind the comparison</summary>
                 <p>Potential audiences follow a Pareto distribution with a fixed minimum of 0.06 and a niche cutoff of 0.30. A niche share of <var>p</var> sets the shape parameter <code>α = −ln(1 − p) / ln(5)</code>. The 91% default gives α about 1.5. The current value is <span id="welfare-tail-shape">1.496</span>. The example caps audiences at 6 so average audience size stays finite at low values of α.</p>
                 <p>Starting exposure varies independently of audience size. At 1×, the median project’s initial expected incident cost per user is half the benefit from use. Exposure follows a lognormal distribution with a log-scale standard deviation of one.</p>
-                <p>When initial risk outweighs the benefit, a sponsor pays for the cheapest feasible audit, pilot or combination if its gains cover the bill. The calculation uses Appendix B.4 and Table B2, and counts value to users and suppliers after incident, audit, and pilot costs. The incident row compares public-use losses on projects that launch at both capability levels. Incidents during a pilot count toward the pilot cost. The values are illustrative.</p>
+                <p>When initial risk outweighs the benefit, a sponsor pays for the cheapest feasible audit, pilot or combination if its gains cover the bill. The calculation follows <a href="electronic-companion.pdf?v=51#page=14">Appendix B.4</a> and <a href="electronic-companion.pdf?v=51#page=15">Table B2</a> in the working paper’s electronic companion. It counts value to users and suppliers after incident, audit, and pilot costs. The incident row compares public-use losses on projects that launch at both capability levels. Incidents during a pilot count toward the pilot cost. The values are illustrative.</p>
               </details>
             </section>
           </div>
@@ -376,7 +376,7 @@
                   <tr role="row">
                     <th scope="row" role="rowheader">Risk falls quickly as flaws are fixed</th>
                     <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it holds</span>Each round of repair cuts a fixed share of remaining risk on the exponential frontier. Risk falls back after a one-time wave. Sustained growth can leave a plateau.</td>
-                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it fails</span>With a long tail of deep flaws, losses grow as a power of capability. With sustained exponential growth, incident risk keeps rising. <span class="futures-proposition">(Proposition 1; <a href="electronic-companion.pdf?v=51#page=39">Appendix J</a>)</span></td>
+                    <td role="cell"><span class="futures-cell-label" aria-hidden="true">If it fails</span>With a long tail of deep flaws, losses grow as a power of capability. With sustained exponential growth, incident risk keeps rising. <span class="futures-proposition">(Working paper, Proposition 1 and <a href="electronic-companion.pdf?v=51#page=39">Appendix J in the electronic companion</a>)</span></td>
                   </tr>
                 </tbody>
               </table>

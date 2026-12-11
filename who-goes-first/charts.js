@@ -215,7 +215,10 @@ function drawAuditCost() {
   el("audit-result").textContent = result[bestKey] ?? "At least a quarter of users would already adopt at release.";
   const afterAudit = best ? initialStock / best.stock : 1;
   const atLaunch = Math.min(1, auditTarget / capability);
-  el("audit-exposure").textContent = percent(afterAudit);
+  const audited = bestKey === "audit" || bestKey === "mixed";
+  el("audit-exposure-label").textContent = audited ? "Exposure after audit" : "Starting exposure";
+  el("audit-exposure").textContent = audited ? percent(afterAudit) : "No audit";
+  el("audit-exposure-detail").textContent = audited ? "of original exposure" : "100% of original exposure";
   el("audit-exposure-meter").value = afterAudit;
   el("launch-exposure").textContent = percent(atLaunch);
   el("launch-exposure-meter").value = atLaunch;
